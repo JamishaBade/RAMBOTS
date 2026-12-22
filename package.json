@@ -1,0 +1,39 @@
+{
+  "name": "rambots",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "node --experimental-strip-types server/main.ts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types tests/course.mjs",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@codemirror/lang-java": "^6.0.3",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@lezer/highlight": "^1.2.5",
+    "lucide-react": "^0.553.0",
+    "prismjs": "^1.30.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "sirv": "3.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/prismjs": "^1.26.6",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.6"
+  }
+}

@@ -1,0 +1,70 @@
+.collection { padding-top: 46px; }
+.collection h1 { margin-bottom: 12px; }
+.collection > p { margin-bottom: 24px; }
+.storage { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.empty {
+  margin-top: 38px; display: flex; flex-direction: column; align-items: center;
+  border: 1px dashed var(--strong-line); background: var(--side); border-radius: 8px; padding: 60px 20px; text-align: center;
+}
+.empty p { margin: 10px 0 20px; }
+.filters { display: flex; gap: 12px; margin-bottom: 26px; }
+.filter, form input, select, textarea {
+  display: flex; align-items: center; gap: 10px; background: var(--paper); padding: 10px 12px;
+  border: 1px solid var(--strong-line); border-radius: 9px; font-size: 15px; font-weight: 430; color: var(--ink);
+}
+.filter { flex: 1; color: var(--muted); }
+.filter:focus-within { border-color: var(--ink); }
+.filter input, .search-dialog input { width: 100%; min-width: 0; color: var(--ink); }
+.filter input:focus, .search-dialog input:focus { outline: none; }
+.snippet { padding: 26px 0; border-top: 1px solid var(--line); scroll-margin-top: var(--bar); }
+.snippet .example { margin-top: 12px; }
+.snippet > a { width: fit-content; }
+.snippet a svg.lucide { width: 16px; }
+.notes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.note, .collection .saved-lesson {
+  background: var(--side); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); overflow-wrap: anywhere;
+}
+.note:hover, .collection .saved-lesson:hover { border-color: var(--ink); text-decoration: none; }
+.collection .saved-lesson { padding: 21px; margin-bottom: 14px; gap: 18px; }
+.saved-lesson > svg { color: var(--ink); }
+.saved-lesson > svg:last-child { margin-left: auto; }
+.note { display: flex; flex-direction: column; }
+.note button { padding: 20px; text-align: left; display: block; flex: 1; position: relative; }
+.note button svg { position: absolute; top: 21px; right: 20px; color: var(--muted); }
+.note h2 { padding-right: 26px; }
+.note h2, .saved-lesson h2 { font-size: 19px; }
+.note .row { padding: 0 20px 16px; color: var(--muted); font-size: 13px; gap: 5px; }
+.note .row a { font-size: 13px; }
+.note p, .saved-lesson p { font-weight: 400; margin-top: 6px; font-size: 15px; line-height: 1.6; }
+.note p { white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  width: min(570px, 94vw); max-width: none; max-height: 94dvh; border-radius: 18px; border: none;
+  background: var(--paper); color: var(--ink); padding: 0; box-shadow: 0 24px 70px #0002;
+}
+dialog::backdrop { background: #0005; backdrop-filter: blur(3px); }
+.dialog-body { padding: 24px; }
+.dialog-body h2 { font-size: 23px; }
+form { display: grid; gap: 17px; margin-top: 20px; }
+form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 560; }
+textarea { height: clamp(130px, 26dvh, 310px); resize: vertical; line-height: 1.6; }
+.actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; align-items: center; border-top: 1px solid var(--line); padding-top: 18px; }
+.actions strong { margin-right: auto; font-weight: 560; font-size: 14px; }
+.delete, form p[role="alert"] { color: var(--ink); font-weight: 650; }
+.delete { margin-right: auto; font-size: 14px; }
+.delete svg.lucide { width: 16px; }
+.search-dialog { margin: 10dvh auto auto; }
+.search-dialog .dialog-body, .drawer .dialog-body { padding: 0; }
+.search-dialog .row { padding: 12px 15px 12px 21px; gap: 12px; border-bottom: 1px solid var(--line); color: var(--body); }
+.results { padding: 10px; max-height: 60dvh; overflow-y: auto; }
+.results button { justify-content: flex-start; text-align: left; padding: 12px; border-radius: 8px; gap: 12px; width: 100%; overflow-wrap: anywhere; }
+.results .selected { background: var(--active); color: var(--ink); }
+.results button span { margin-left: auto; flex-shrink: 0; color: var(--muted); font-weight: 450; font-size: 13px; }
+.results p { padding: 18px 10px; }
+.drawer { margin: 0; border-radius: 0; max-height: none; height: 100dvh; width: min(310px, 90vw); }
+.toast {
+  display: flex; align-items: center; gap: 8px; position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+  padding: 12px 18px; border-radius: 11px; background: var(--ink); color: var(--paper); max-width: 95vw; width: max-content;
+  font-size: 14px; font-weight: 530; box-shadow: 0 6px 30px #0002; z-index: 10;
+}
+.toast a { text-decoration: underline; margin-left: 8px; }

@@ -1,0 +1,35 @@
+.connection {
+  margin: 21px 0; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  align-items: center; gap: 24px; scroll-margin-top: calc(var(--bar) + 20px);
+}
+.connection .picture {
+  background: white; position: relative; border-radius: 7px; cursor: zoom-in;
+  border: 1px solid var(--line); overflow: hidden; padding: 0; width: 100%;
+}
+.picture img { display: block; width: 100%; max-height: 224px; object-fit: contain; }
+.picture svg.lucide {
+  position: absolute; right: 8px; bottom: 8px; background: #161616dc; color: #fff;
+  border-radius: 5px; width: 28px; height: 28px; padding: 6px;
+}
+article .connection h3 { margin: 0 0 6px; font-size: 17px; font-weight: 650; }
+.connection p { font-size: 15px; line-height: 1.51; }
+.connection p strong, article p strong { color: var(--ink); font-weight: 640; }
+.connection a:hover { text-decoration: underline; }
+.pair-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 14px; font-weight: 600; }
+.pair-link svg.lucide { height: 15px; width: 15px; }
+.image-credit { margin-top: 8px; font-size: 12px; color: var(--muted); }
+.wiring-detail { width: min(1000px, 95vw); max-height: 94dvh; border-radius: 10px; }
+.wiring-detail[open] { display: flex; flex-direction: column; }
+.wiring-detail .row { padding: 9px 12px 9px 20px; gap: 10px; }
+.wiring-detail .row strong { margin-right: auto; line-height: 1.35; }
+.wiring-detail button { flex-shrink: 0; }
+.wiring-detail > p { padding: 15px 20px; }
+.image-viewport { overflow: auto; max-height: 68dvh; background: white; overscroll-behavior: contain; }
+.image-viewport img { display: block; width: 100%; max-height: 68dvh; object-fit: contain; }
+.image-viewport img.zoomed { width: max(180%, 820px); max-height: none; }
+@media (max-width: 700px) {
+  .connection { grid-template-columns: 1fr; gap: 14px; }
+  .picture img { max-height: 215px; }
+  .wiring-detail .row { padding-left: 12px; gap: 5px; }
+  .wiring-detail > p { padding: 12px; font-size: 14px; }
+}
