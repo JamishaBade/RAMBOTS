@@ -33,7 +33,7 @@ function BrandLink({ compact = false, close }: { compact?: boolean; close?: () =
   return (
     <a className={compact ? 'compact-brand' : undefined} href={'#' + lessons[0].id} onClick={close} aria-label="Rambots">
       <img className="ram-mark" src={import.meta.env.BASE_URL + 'rambots.png'} alt="" width="38" height="25" />
-      <span>Rambots</span>
+      <span>RambotsCode</span>
     </a>
   )
 }
