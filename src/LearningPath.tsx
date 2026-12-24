@@ -75,6 +75,7 @@ export function LearningPath({ completed, course }: ProgressProps) {
       <h1>Learning path</h1>
       <CourseLinks course={course} />
       <p>{course.introduction}</p>
+      {course === programming && <a className="practice-link" href="#practice">Build a robot in 10 steps →</a>}
       <div className="row">
         <strong>{count} of {lessons.length} lessons complete</strong>
         <span>{percent}%</span>

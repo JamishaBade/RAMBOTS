@@ -212,7 +212,7 @@ export default function TeamCode({ route }: { route: string }) {
       </div>
       {example ? <>
         {year === 'example' ? <p className="practice-intro">A complete Java example for simulation. Hold <strong>A</strong> to collect, press <strong>B</strong> to detect a piece or tap <strong>X</strong> to reverse.</p>
-          : <p className="practice-intro">{project?.description ?? buildSteps[level - 1].title + '.'}</p>}
+          : <p className="practice-intro">{project?.description ?? buildSteps[level - 1].title + '.'} <a className="practice-link" href={level ? '#practice/' + buildSteps[level - 1].id : '#swerve'}>{level ? 'Try build step ' + level : 'Learn swerve'} →</a></p>}
         <div className="practice-links">
           <button className="secondary" onClick={() => select(tour[0], { line: 1, term: '' })}>Start at Main.java</button>
           <button className="secondary" onClick={() => select(tour.at(-1)!, { line: 1, term: '' })}>How to run it</button>

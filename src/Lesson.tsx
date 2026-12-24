@@ -7,6 +7,7 @@ import { docsRoot, lessons as codeLessons, type Example, type Lesson } from './l
 import type { Course } from './courses'
 import { labFile, type Lab } from './labs'
 import { QuickCheck } from './QuickCheck'
+import { practiceFor } from './training'
 import { LessonSimulator } from './Simulator'
 import { ElectricalDemos } from './ElectricalDemos'
 import { connectionFor } from './connections'
@@ -106,6 +107,8 @@ function StageProject({ lab }: { lab: Lab }) {
       <div className="step-label">Stage project · {lab.checks.length} checks</div>
       <h2>{lab.title}</h2>
       <p>{lab.task}</p>
+      <p><a className="practice-link" href={'#practice/' + lab.name.toLowerCase()}>Try this in your browser →</a></p>
+      <h3>Run it on your computer</h3>
       <ol>
         <li>Save the starter in an empty practice folder. Open a terminal in that folder with JDK 17 or newer.</li>
         <li>Run <code>java {starter.file}</code>. Expect some checks to fail on the first run.</li>
@@ -128,6 +131,7 @@ export function LessonView({ course, lesson, complete, toggle }: { course: Cours
   const afterDemo = lesson.id === 'robot-power' || lesson.id === 'switch-signals'
   const index = lessons.indexOf(lesson)
   const lab = stages.find(stage => stage.lessons.at(-1) === lesson)?.lab
+  const activity = practiceFor(lesson.id)
   const previous = lessons[index - 1]
   const next = lessons[index + 1]
   return (
@@ -172,6 +176,7 @@ export function LessonView({ course, lesson, complete, toggle }: { course: Cours
           <Prose text={lesson.answer} />
         </div>
       </section>
+      {activity && activity.name !== lab?.name && <p><a className="practice-link" href={'#practice/' + activity.id}>{activity.lesson === lesson.id ? 'Practice Java' : 'Stage project'} · {activity.title} →</a></p>}
       {lab && <StageProject lab={lab} />}
       <section className="references" id="references">
         <h2>Further reading</h2>
