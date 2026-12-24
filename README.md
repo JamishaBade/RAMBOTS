@@ -4,7 +4,7 @@ Rambots is our team’s guide to Java and wiring for FIRST Robotics Competition 
 
 ## Try your first exercise
 
-Open the site using your team’s link or [run it on your computer](#run-it-on-your-computer).
+[Open Rambots](https://jamishabade.github.io/RamBots/) or [run it on your computer](#run-it-on-your-computer).
 
 1. Choose **Practice → Start building**.
 2. Click **Run checks**. You should see **3 of 4 checks passed**. That’s intentional.
@@ -27,7 +27,7 @@ npm ci
 npm run dev
 ```
 
-Leave the terminal running and [open Rambots](http://127.0.0.1:5173/RAMBOTS/). Next time, just run `npm run dev`. If port 5173 is already in use, try the link first.
+Leave the terminal running and [open Rambots locally](http://127.0.0.1:5173/RamBots/). Next time, just run `npm run dev`. If port 5173 is already in use, try the link first.
 
 <details>
 <summary>How do I run my Java code outside the browser?</summary>
@@ -43,7 +43,7 @@ The final build runs a simulated match without a gamepad. The [practice robot gu
 <details>
 <summary>What gets saved and who can see it?</summary>
 
-Your progress, drafts, bookmarks and imported code stay in this browser. Use the same browser profile and site address to find them again. Clearing site data removes these copies.
+Your progress, drafts, bookmarks and imported code stay in this browser. On GitHub Pages, this includes anything you save in **My Notes**. Use the same browser profile and site address to find them again. Clearing site data removes these copies.
 
 Everyone using the same server can read **Team Notes**. Sign in to write, edit or restore a shared note. Only its author can delete it, which also removes its history. Notes under **On this device** stay private unless you share a copy.
 
@@ -55,8 +55,9 @@ Anyone with server access can register. There’s no email password reset. Use a
 <summary>For teammates maintaining the site</summary>
 
 - Run `npm run check` to check TypeScript. Run `npm test` with JDK 17 or newer to test the lessons, Java exercises, imports and notes.
-- Run `npm run build` and then `npm start` to [open the built site](http://127.0.0.1:3000/RAMBOTS/). Team Notes needs the Node server even after the build.
-- To share notes across computers, use one school-approved HTTPS server with persistent storage. Route `/RAMBOTS/` and `/api/` to Node, preserve the original Host header and restrict access to the team.
+- GitHub Actions builds the site on pushes to `main` and publishes only `dist/`. It sets `VITE_STATIC_SITE=true` so the browser skips the notes API on GitHub Pages.
+- Run `npm run build` and then `npm start` to [open the built site](http://127.0.0.1:3000/RamBots/). Team Notes needs the Node server even after the build.
+- To share notes across computers, use one school-approved HTTPS server with persistent storage. Route `/RamBots/` and `/api/` to Node, preserve the original Host header and restrict access to the team.
 - Keep `.rambots/` private. Both local servers use `.rambots/notebook.sqlite` by default. Stop them before copying the entire folder for a backup. Set `RAMBOTS_DATA_DIR` to use another private location outside the web root.
 
 </details>
