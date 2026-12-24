@@ -3,10 +3,10 @@ import type { Lesson } from './lessons'
 export const motors: Lesson = {
   id: 'motors',
   title: 'Motor Controllers',
-  description: 'Follow a request from a subsystem to a controller, and distinguish commanded output from measured motion.',
+  description: 'Follow a speed request from Java to the device that powers a motor.',
   start: [
-    'What does a motor controller do?',
-    'Robot code sends a request to a controller, which drives a motor. PWM identifies an output by a signal channel. CAN devices share a bus and use device identifiers. The Java class and available measurements depend on the controller and library. Start with this software model so you can test behavior without connecting hardware.',
+    'What happens when I ask for half speed?',
+    'A motor controller takes your request and controls power to the motor. A request of 0.5 describes an output setting. The actual speed depends on the load. A sensor can tell you how fast the motor really turns.',
   ],
   diagram: [['Subsystem', 'Requests +0.4'], ['Controller', 'Applies a limit'], ['Encoder', 'Measures actual motion']],
   examples: [
@@ -66,10 +66,10 @@ export const motors: Lesson = {
 export const feedforward: Lesson = {
   id: 'feedforward',
   title: 'Feedforward',
-  description: 'Predict the effort needed for a desired speed, then use feedback to correct what the prediction missed.',
+  description: 'Predict how much effort a wheel needs, then correct the difference.',
   start: [
-    'Why add a prediction if we have PID?',
-    'A wheel can need steady voltage to keep spinning even at the correct speed. A proportional controller produces zero correction at zero error. Feedforward estimates the steady effort from the desired motion. Feedback responds to the measured error. The two terms can be added if both use the same output units.',
+    'Why keep applying power when the wheel reaches its goal?',
+    'A spinning wheel loses energy to friction. Feedforward estimates the effort to keep it spinning at the requested speed. Feedback uses a sensor to make up the difference. Add the two when both are in the same units, such as volts.',
   ],
   diagram: [['Target', '2 m/s'], ['Model', '3.2 V'], ['Correction', '+0.1 V'], ['Total', '3.3 V']],
   examples: [
@@ -121,10 +121,10 @@ public double requestedVolts(double targetMps, double measuredMps) {
 export const profiles: Lesson = {
   id: 'profiles',
   title: 'Motion Profiles',
-  description: 'Turn one distant goal into a stream of reachable position and velocity targets.',
+  description: 'Help a moving part speed up and slow down on the way to its goal.',
   start: [
-    'Why not ask for the final position immediately?',
-    'A sudden position jump can demand a large correction. A motion profile plans how quickly the reference should move. A trapezoidal profile accelerates, cruises if there is room, then slows down. On a short move it can start slowing before it reaches maximum speed.',
+    'How can the lift stop smoothly at the top?',
+    'Give the lift a series of small targets instead of one big jump. This plan is a motion profile. It speeds up, holds speed if there’s enough room, then slows down before the end.',
   ],
   diagram: [['Start', '0 m at rest'], ['Accelerate', 'Up to 2 m/s²'], ['Cruise', 'At most 1 m/s'], ['Goal', '1 m at rest']],
   examples: [

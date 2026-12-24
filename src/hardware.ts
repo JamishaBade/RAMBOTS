@@ -6,10 +6,10 @@ const statusSignals: [string, string] = ['Phoenix 6 status signals', 'https://v6
 export const vendor: Lesson = {
   id: 'vendordeps',
   title: 'Vendor Libraries',
-  description: 'Find out where a class comes from and prove the whole team can build with it.',
+  description: 'Help Java find the code it needs for a specific device.',
   start: [
-    'Why is an import red?',
-    'Java needs the compiled library behind an import. WPILib provides classes under edu.wpi.first. Device manufacturers also ship libraries. A vendor dependency file in vendordeps tells GradleRIO which versions and platform files to fetch. The import only tells Java which class name you mean.',
+    'Why is there a red line under my import?',
+    'An import tells Java which class you mean. If the class comes from a manufacturer, your project also needs that company’s library. Files in `vendordeps` tell the build tool which library and version to download.',
   ],
   diagram: [['vendordeps', 'Version file'], ['Gradle', 'Fetch libraries'], ['Java', 'Resolve import']],
   examples: [{
@@ -41,10 +41,10 @@ public class LibraryCheck {
 export const spark: Lesson = {
   id: 'spark',
   title: 'REV SPARK MAX',
-  description: 'Describe encoder units in REVLib and predict the numbers a wheel should report.',
+  description: 'Turn the SPARK MAX motor reading into distance and speed at the wheel.',
   start: [
-    'Why does the encoder say five when the wheel turned once?',
-    'A NEO motor’s integrated encoder measures the motor shaft. Here five motor turns move a wheel through one turn. We want distance in meters and speed in meters per second. REVLib lets us configure the position and velocity conversions independently.',
+    'Why did the sensor count five turns when the wheel turned once?',
+    'The encoder counts turns of the motor shaft. In this example the gears need five motor turns for one wheel turn. Divide the count by five, then multiply by the distance around the wheel. REVLib can do this conversion for you.',
   ],
   diagram: [['Shaft', '5 rotations'], ['Reduction', '5 to 1'], ['Wheel', '0.314 m']],
   examples: [{
@@ -79,10 +79,10 @@ public class WheelConfig {
 export const talon: Lesson = {
   id: 'talon',
   title: 'CTRE Talon FX',
-  description: 'Read Phoenix 6 feedback, recognize an invalid sample and keep its units explicit.',
+  description: 'Check whether a Talon FX speed reading is usable before trusting it.',
   start: [
-    'Does a missing measurement mean stopped?',
-    'Zero is a valid speed. Missing data is a different situation. Phoenix 6 wraps a sensor reading in a status signal with a value, status and timing information. Decide what to do with invalid data before feeding that measurement to a controller.',
+    'Does a reading of zero mean the motor stopped?',
+    'Zero could be a real speed or an old number left over after the device stopped replying. Phoenix 6 gives you the value, a status and timing information together. Check that the reading succeeded and is recent.',
   ],
   diagram: [['Signal', 'Read velocity'], ['Status', 'Check result'], ['Consumer', 'Value or empty']],
   examples: [{
@@ -119,10 +119,10 @@ public class TalonReader {
 export const cancoder: Lesson = {
   id: 'cancoder',
   title: 'CANcoder Zero',
-  description: 'Line up a single-turn absolute reading with a known mechanical reference.',
+  description: 'Teach a steering sensor which angle your team calls straight ahead.',
   start: [
-    'How does a module remember its direction?',
-    'An absolute encoder reports the magnet’s orientation within one turn after a restart. Its zero may disagree with the direction you call forward. In a one-to-one sensor arrangement, record the reading at a known forward position, then subtract that offset and wrap the result.',
+    'Why does a straight wheel report a nonzero angle?',
+    'A CANcoder measures the angle of a magnet. The magnet’s zero may point a different way from the wheel’s forward direction. The difference is an offset. With one sensor turn per wheel steering turn, subtract that offset to get the wheel angle.',
   ],
   diagram: [['Raw', '0.02 turn'], ['Forward mark', '0.98 turn'], ['Corrected', '+0.04 turn']],
   examples: [{
@@ -155,10 +155,10 @@ export const cancoder: Lesson = {
 export const io: Lesson = {
   id: 'hardware-io',
   title: 'Hardware Interfaces',
-  description: 'Swap a real sensor for a test double while keeping the subsystem’s decision unchanged.',
+  description: 'Test a subsystem before your team has the real sensor.',
   start: [
-    'How can two people work before the robot is built?',
-    'Agree on an interface, a list of methods the rest of the code can call. One programmer can supply simulated readings. Another can translate device data into the agreed units. Passing the implementation into the constructor is called dependency injection.',
+    'How can the same code use a pretend sensor and a real one?',
+    'Agree on a question both sensors can answer, like “How fast is the wheel turning?” An interface lists the methods each version must provide. Give the subsystem the version you want to use when you create it.',
   ],
   diagram: [['Sensor or fake', 'Provide a reading'], ['Interface', 'Meters'], ['Decision', 'At target?']],
   examples: [{

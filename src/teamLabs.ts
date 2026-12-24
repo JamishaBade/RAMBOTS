@@ -3,10 +3,10 @@ import type { Lesson } from './lessons'
 export const estimator: Lesson = {
   id: 'estimator',
   title: 'Pose Estimation',
-  description: 'Combine a delayed field pose with wheel measurements without pretending the picture was taken now.',
+  description: 'Use a camera picture to correct the robot’s position even if it arrives late.',
   start: [
-    'How can a good photo give a bad correction?',
-    'Odometry accumulates wheel and gyro measurements. It can drift after slip. A field camera observation can correct that drift, but a robot moving at 2 m/s travels 0.2 m during a 100 ms delay. A pose estimator can use its stored history to apply the correction at capture time.',
+    'How far can the robot move while a picture is being processed?',
+    'At 2 m/s, the robot moves 0.2 m in 100 ms. The picture shows where it was then. A pose estimator keeps a short history so it can correct the earlier position and account for the motion since then.',
   ],
   diagram: [['History', 'Wheel and gyro updates'], ['Vision', 'Pose at capture'], ['Estimate', 'Corrected current pose']],
   examples: [{
@@ -43,10 +43,10 @@ public class VisionUpdate {
 export const coordination: Lesson = {
   id: 'coordination',
   title: 'Coordinating Actions',
-  description: 'Compose two subsystems into one bounded action and handle a readiness timeout explicitly.',
+  description: 'Keep one part spinning while another waits for permission to feed a piece.',
   start: [
-    'What if the wheel never reaches speed?',
-    'A scoring sequence has two different jobs. A wheel must keep spinning while a feeder waits. An ordinary wait with a timeout will end whether the wheel is ready or time runs out. Recheck the condition before feeding and include a cleanup action for every interruption.',
+    'What if the wheel never gets up to speed?',
+    'The wait can end because the wheel is ready or because time ran out. Check the speed again before feeding. If it’s still too slow, skip the feed. Make sure both parts stop when the routine ends or gets interrupted.',
   ],
   diagram: [['Start', 'Spin and wait'], ['Branch', 'Ready or timeout'], ['Finish', 'Stop both requests']],
   examples: [{
@@ -86,10 +86,10 @@ public class ScoreCycle {
 export const chooser: Lesson = {
   id: 'auto-chooser',
   title: 'Selecting an Auto',
-  description: 'Offer several simulated autonomous routines and keep an explicit fallback for an unset choice.',
+  description: 'Let the team pick a starting routine on the dashboard.',
   start: [
-    'Who decides which auto starts?',
-    'The dashboard lets a human choose a routine before the simulated match. Robot code owns the list of options and a default. Read the selection once on autonomous entry so changing the dashboard during the run cannot silently switch routines.',
+    'What runs if nobody picks a routine?',
+    'The robot program provides the options and picks a default. The dashboard shows the list. Read the choice once when autonomous begins so a later click doesn’t change a routine that’s already running.',
   ],
   diagram: [['Dashboard', 'Pick an option'], ['Auto entry', 'Read once'], ['Scheduler', 'Run the selected command']],
   examples: [{

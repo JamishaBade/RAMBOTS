@@ -3,10 +3,10 @@ import type { Lesson } from './lessons'
 export const teleop: Lesson = {
   id: 'teleop-drive',
   title: 'Arcade Steering',
-  description: 'Mix forward and turn inputs into proportional wheel requests and test extreme joystick positions.',
+  description: 'Use one joystick to control both forward speed and turning.',
   start: [
-    'Why does full forward leave no room to turn?',
-    'A driver usually thinks in forward and turn. Each wheel sees the combination. In this arcade model positive turn means counterclockwise. The left side slows down and the right speeds up. A mixed request can exceed the normalized range of −1 to +1.',
+    'What if the driver pushes all the way forward and turns left?',
+    'To turn left, the right wheels need to go faster than the left wheels. But full forward already asks both sides for the maximum. Scale both requests down together so the robot can still turn.',
   ],
   diagram: [['Inputs', '0.8 forward, 0.6 left'], ['Mix', '0.2 and 1.4'], ['Normalize', '0.143 and 1']],
   examples: [{
@@ -44,10 +44,10 @@ export const teleop: Lesson = {
 export const offsets: Lesson = {
   id: 'swerve-offsets',
   title: 'Module Calibration',
-  description: 'Check all four recorded steering angles and identify swapped offsets before testing motion.',
+  description: 'Match each steering reading to the correct corner of the robot.',
   start: [
-    'How can all four wheels look forward and still disagree?',
-    'Each swerve corner has its own absolute reference. A list of offsets is only meaningful if its order matches the physical modules, sensor identifiers and kinematics. Use a table with one row per corner and record a known forward pose and a second known pose.',
+    'Why do four straight wheels report different angles?',
+    'Each sensor has its own zero. Record what it reads when its wheel faces forward. This correction belongs to that specific corner. Swap two corrections and the software can think straight wheels are pointing sideways.',
   ],
   diagram: [['Corner', 'Front left'], ['Raw angle', '355°'], ['Forward offset', '5°'], ['Reported', '−10°']],
   examples: [{
@@ -82,10 +82,10 @@ export const offsets: Lesson = {
 export const moduleControl: Lesson = {
   id: 'module-control',
   title: 'Swerve Optimization',
-  description: 'Choose a shorter steering motion and reduce drive demand while a wheel is still turning.',
+  description: 'Make a swerve wheel reach the requested direction with less steering.',
   start: [
-    'Can a wheel point backward and still move forward?',
-    'The same velocity vector can be produced by adding 180° to the steering target and reversing the wheel speed. WPILib can choose the representation that requires less steering. Cosine scaling then projects the desired motion onto the wheel’s current direction.',
+    'Can a wheel point backward and still move the robot forward?',
+    'Imagine a wheel already facing backward. It can turn 180° and drive forward, or stay where it is and roll in reverse. Both move the robot the same way. The second option saves a half turn of steering.',
   ],
   diagram: [['Wanted', '2 m/s at 170°'], ['Optimize', '−2 m/s at −10°'], ['Scale', 'About −1.97 m/s']],
   examples: [{

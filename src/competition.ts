@@ -3,10 +3,10 @@ import type { Lesson } from './lessons'
 export const git: Lesson = {
   id: 'git',
   title: 'Git for Robot Teams',
-  description: 'Create a branch, inspect a small change and save a commit a teammate can understand.',
+  description: 'Save a small change so a teammate can see exactly what you did.',
   start: [
-    'How do I change code without losing the working version?',
-    'Git records snapshots called commits. A branch gives a name to a line of work. Your working folder holds current edits. The staging area holds the next snapshot you plan to commit. Knowing which two states you are comparing prevents accidental changes from slipping into a review.',
+    'Can I try a change and keep the working version?',
+    'Git saves snapshots called commits. A branch lets you work on a change separately. Staging means choosing the edits that should go into the next snapshot. Check that list before you save the commit.',
   ],
   diagram: [['Working tree', 'Edit a file'], ['Stage', 'Choose the change'], ['Commit', 'Save a snapshot']],
   examples: [{
@@ -36,10 +36,10 @@ git log -1 --oneline`,
 export const review: Lesson = {
   id: 'review',
   title: 'Code Review',
-  description: 'Turn an ambiguous request into a precise behavior, a small change and repeatable test evidence.',
+  description: 'Show a teammate what changed and how you checked it.',
   start: [
-    'What does a reviewer need besides the code?',
-    'Suppose the driver asks to make the intake stop when full. Agree on whether eject is still allowed, what happens on simultaneous buttons and how quickly a sensor change should take effect. These choices define the expected result before anyone reviews a line of Java.',
+    'What does “stop the intake when full” actually mean?',
+    'Imagine holding the collect button while the sensor sees a piece. Should the rollers stop immediately? Can the driver still reverse? Agree on those answers, then show the reviewer a test for each one.',
   ],
   diagram: [['Requirement', 'Stop if full'], ['Conflict', 'Can eject override?'], ['Evidence', 'Input and result']],
   examples: [{
@@ -77,10 +77,10 @@ export const review: Lesson = {
 export const triage: Lesson = {
   id: 'triage',
   title: 'Pit Troubleshooting',
-  description: 'Find the first point where a recorded button press stops matching the expected behavior.',
+  description: 'Use a practice recording to find the first place a failed action went wrong.',
   start: [
-    'The driver pressed A and nothing happened. Where should I look?',
-    'Capture the time, mode and software version before changing anything. In a simulation, follow one input through the controller, trigger, scheduler, subsystem request and measured result. Start at the earliest mismatch. A zero request can be correct when the sensor already says full.',
+    'The intake stayed still. Could the code be doing the right thing?',
+    'Yes. If the sensor says the intake is already full, a request of zero might be correct. Note the time, robot mode and code version. Compare the button, sensor and requested speed at that same time before changing anything.',
   ],
   diagram: [['Input', 'Button and mode'], ['Command', 'Start or interrupt'], ['Output', 'Request and reading']],
   examples: [{
@@ -117,10 +117,10 @@ export const triage: Lesson = {
 export const replay: Lesson = {
   id: 'replay',
   title: 'Replaying a Fault',
-  description: 'Reduce a long log to a few repeatable inputs and turn an intermittent bug into a regression test.',
+  description: 'Turn a one-time problem into a test you can repeat.',
   start: [
-    'How do you debug something that happened once?',
-    'Keep the original log. Find the first unexpected output and copy a few cycles before and after it. Record inputs, outputs and timestamps. A replay feeds the recorded inputs back through a decision rule in the same order, starting from a known state.',
+    'What if the bug never happens again during practice?',
+    'Keep the original log, a file of readings saved over time. Find the moment the robot did something unexpected. Take the inputs just before and after that moment and run them through the same rule in order. That’s a replay.',
   ],
   diagram: [['Capture', 'One lost reading'], ['Replay', 'Same sequence'], ['Check', 'First wrong tick']],
   examples: [{
@@ -159,10 +159,10 @@ export const replay: Lesson = {
 export const finalProject: Lesson = {
   id: 'final-project',
   title: 'Final Project',
-  description: 'Build a match simulation from a written specification and give a teammate evidence that it works.',
+  description: 'Write your own intake logic and test it through a simulated match.',
   start: [
-    'Can I build the behavior without following a finished file?',
-    'Start with a blank practice folder. Design an intake that ignores manual controls during autonomous, remembers a captured piece and stops after a deadline. Decide what state must survive from one tick to the next. The project below supplies inputs and tests. You write the rule that connects them.',
+    'What do I need to remember between updates?',
+    'Think about a game piece entering the intake. On the next update, the program needs to know whether it already caught one and how long it has been collecting. Use the supplied match events to test those decisions, including when control passes to the driver.',
   ],
   diagram: [['Specify', 'Mode and inputs'], ['Implement', 'State and priority'], ['Verify', 'Replay a match'], ['Handoff', 'Explain the evidence']],
   examples: [{

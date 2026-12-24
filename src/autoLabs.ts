@@ -3,10 +3,10 @@ import type { Lesson } from './lessons'
 export const pathplanner: Lesson = {
   id: 'pathplanner',
   title: 'PathPlanner Events',
-  description: 'Make a path marker start a named command and verify the event in simulation.',
+  description: 'Start an action when the robot reaches a marker on a planned route.',
   start: [
-    'How does a dot on a path become a robot action?',
-    'PathPlanner stores paths and autonomous sequences as files. Its Java library turns the selected auto into a WPILib command. A named command connects a text label in those files to behavior built by your program. Start with a console message so the first test checks only the connection.',
+    'How does a mark on a map make Java do something?',
+    'Give the marker a name. In Java, connect that name to a command. When the routine reaches the event, PathPlanner can start the matching job. Try printing a message first so you can check the connection without moving anything.',
   ],
   diagram: [['Path file', 'A marker named Pickup'], ['Registry', 'Find Pickup'], ['Scheduler', 'Print a message']],
   examples: [{
@@ -41,10 +41,10 @@ public class AutoEvents {
 export const photon: Lesson = {
   id: 'photonvision',
   title: 'PhotonVision',
-  description: 'Read new camera results once, find a specific AprilTag and avoid reusing a lost target.',
+  description: 'Find the right field marker when several appear in one picture.',
   start: [
-    'Which tag did the camera actually see?',
-    'One frame can contain several targets. The highest-ranked target can be a different tag from the one you want. Give the camera one reader, drain its unread frames once per loop and select by the numeric ID assigned to the desired tag.',
+    'What if the camera sees two tags?',
+    'Suppose you need tag 7, but tag 3 is easier to see. Asking for the best target might return 3. Read each new picture once, check the IDs and report no match if tag 7 is missing.',
   ],
   diagram: [['Frames', 'Get unread results'], ['Latest frame', 'Match ID 7'], ['Observation', 'Yaw or empty']],
   examples: [{
@@ -84,10 +84,10 @@ public class TagReader {
 export const limelight: Lesson = {
   id: 'limelight',
   title: 'Limelight Targeting',
-  description: 'Distinguish a centered target from a missing one and define what a camera angle actually describes.',
+  description: 'Check that the camera sees a target before using its angle.',
   start: [
-    'Can an angle of zero mean two things?',
-    'The camera can report a centered target or lack a valid target entirely. Check the validity flag before interpreting the horizontal offset. An offset is relative to a camera crosshair. A camera mounted at an angle can see zero even when the robot is facing elsewhere.',
+    'Does zero mean the robot is lined up?',
+    'A camera can report zero when the target is centered or when it has no target. Check whether it saw anything first. Even then, zero only means the target lines up with the camera’s crosshair. The camera itself might be mounted at an angle.',
   ],
   diagram: [['Camera', 'Select pipeline'], ['Validity', 'Target visible?'], ['Offset', 'Degrees from crosshair']],
   examples: [{

@@ -3,10 +3,10 @@ import type { Lesson } from './lessons'
 export const setup: Lesson = {
   id: 'setup',
   title: 'Build & Simulation',
-  description: 'Create a practice project, prove your code runs, and recognize the difference between building, simulating and deploying.',
+  description: 'Check that your code works on your laptop before it goes anywhere near the robot.',
   start: [
-    'What should I install and open?',
-    'Use the WPILib installation for the season of the project. It includes a configured VS Code, Java tools and a simulator. In WPILib VS Code, open the command palette, choose WPILib: Create a new project, then choose a Java command-based template. Give it a fresh folder and your team number. If a teammate already gave you a project, open its root folder instead.',
+    'What does the Build button do?',
+    'A build checks your Java and turns it into a program. Simulation runs that program on your computer. Deploy sends it to the robot and replaces the program there. For practice, use build and simulation.',
   ],
   diagram: [['Source', 'Edit a Java file'], ['Build', 'Check and package'], ['Simulate', 'Run on the laptop']],
   examples: [
@@ -47,10 +47,10 @@ export const setup: Lesson = {
 export const objects: Lesson = {
   id: 'objects',
   title: 'Classes & Objects',
-  description: 'Read a robot class, understand who owns its state, and pass the same object between two pieces of code.',
+  description: 'Create one intake and let different parts of your program use it.',
   start: [
-    'Why are there two names in Intake intake?',
-    'The capitalized name is the type. The lowercase name is a variable that refers to one instance of that type. Think of two wheels that use identical encoder models. They can share a class definition, but each needs its own measurement. Two commands reading the same wheel should share its instance.',
+    'Why does “Intake intake” say the name twice?',
+    '`Intake` is the class. It describes what any intake can do. The variable `intake` points to one particular object made from that class. If two buttons control the same rollers, both should use that same object.',
   ],
   diagram: [['Class', 'Defines Wheel'], ['Object', 'One wheel’s state'], ['Reference', 'How a caller finds it']],
   examples: [
@@ -104,10 +104,10 @@ System.out.println(wheel == sameWheel);`,
 export const lifecycle: Lesson = {
   id: 'lifecycle',
   title: 'Robot Lifecycle',
-  description: 'Choose the correct place for code that runs once at startup, once per mode, or repeatedly while enabled.',
+  description: 'Decide what the robot should do once and what it should keep doing.',
   start: [
-    'When does WPILib call my method?',
-    'TimedRobot is a WPILib class that runs a timed loop. Your Robot class overrides selected methods. For each mode, Init runs when entering, Periodic runs on repeated cycles, and Exit runs when leaving. The general robotPeriodic method runs across modes. The command-based template uses it to call the scheduler.',
+    'How often does the robot read a button?',
+    'WPILib normally runs your robot code in a loop about 50 times a second. When the driver takes control, `teleopInit()` runs once. `teleopPeriodic()` repeats while the driver is in control. `robotPeriodic()` runs in every mode, even while disabled.',
   ],
   diagram: [['Construct', 'Once per launch'], ['teleopInit', 'On entry'], ['teleopPeriodic', 'Repeatedly'], ['teleopExit', 'On leaving']],
   examples: [
@@ -161,10 +161,10 @@ public void teleopExit() {
 export const composition: Lesson = {
   id: 'composition',
   title: 'Command Groups',
-  description: 'Run actions in order or at the same time and decide exactly which event should stop the group.',
+  description: 'Put small jobs together and choose what ends the whole routine.',
   start: [
-    'Which command decides when we finish?',
-    'A sequence waits for each step. A parallel group starts its children together and waits for all of them. A race ends when any child finishes. A deadline ends when one designated child finishes. Start by writing the finish rule in words. That rule usually tells you which composition to use.',
+    'If two jobs start together, which one decides when to stop?',
+    'Imagine driving while collecting a piece. A parallel group waits for both jobs. A race stops when either finishes. A deadline stops when one chosen job finishes. If you want to drive first and collect second, use a sequence.',
   ],
   diagram: [['Start together', 'Timer and intake'], ['Deadline', 'Timer reaches 1 s'], ['Cleanup', 'Intake stops']],
   examples: [
@@ -215,10 +215,10 @@ export const composition: Lesson = {
 export const controls: Lesson = {
   id: 'controls',
   title: 'Driver Inputs',
-  description: 'Turn a noisy stick reading into a predictable request using a deadband, a response curve and a rate limit.',
+  description: 'Stop small joystick movements from making the robot jump.',
   start: [
-    'Why does a small push feel too fast?',
-    'Raw axes usually range from −1 to +1. A controller may sit slightly off zero, and the driver may want more precision around center. Treat those as different problems. A deadband ignores small offsets, a curve changes sensitivity and a rate limit controls how fast a request changes over time.',
+    'Why does the robot creep when I let go?',
+    'A stick can return to 0.03 instead of zero. A deadband treats tiny readings as zero. If a real push still feels too sharp, a response curve softens small pushes. A rate limit controls how quickly the request can change.',
   ],
   diagram: [['Raw stick', '−0.54'], ['Flip and filter', '+0.50'], ['Signed square', '+0.25']],
   examples: [

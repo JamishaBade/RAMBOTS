@@ -29,10 +29,10 @@ export const projectFiles = [...sourceFiles, ...otherFiles]
 export const projectLesson: Lesson = {
   id: 'project',
   title: 'Project Structure',
-  description: 'A WPILib project is a folder containing your robot’s code and the files needed to build it. Start by finding the Java code.',
+  description: 'Find the Java files that control your robot and learn which one to change.',
   start: [
-    'Where is the robot code?',
-    'Open the project folder in VS Code. Follow the folders from `src` down to `robot`. Each slash in the path means you’re going one folder deeper.',
+    'Where do I start?',
+    'A project is one folder that holds the code and the tools to build it. Open that folder in VS Code. Start at `src` and follow the path below. Each slash takes you one folder deeper.',
   ],
   examples: [
     {

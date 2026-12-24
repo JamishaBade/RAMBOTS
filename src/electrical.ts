@@ -29,10 +29,10 @@ function lesson({ sources: references, ...data }: ElectricalLesson): Lesson {
 const map = lesson({
   id: 'robot-power',
   title: 'Robot Electrical Map',
-  description: 'Follow one intake motor from the battery to the roller, then find the separate signal that tells it to move.',
+  description: 'Follow the energy that spins an intake roller and the message that starts it.',
   start: [
     'What makes the intake spin?',
-    'Find the motor controller first. It sits between the battery supply and the motor. The controller needs electrical power to do work and a request telling it what to do. In this example a computer called the roboRIO sends that request over a network called CAN.',
+    'The battery supplies energy. The roboRIO is the computer that runs your Java code. It sends a request over a data network called CAN. The motor controller uses that request to control how much power reaches the motor.',
   ],
   sections: [
     ['Follow the power loop', 'Start at the battery’s positive terminal. The main breaker sits in the main positive path. The power distribution hub, or PDH, splits the supply into protected branches. One branch feeds the controller for this example’s brushed motor. Its return conductor goes back through distribution to battery negative. Both sides of the loop matter. The robot frame is not the return wire.'],
@@ -52,10 +52,10 @@ const map = lesson({
 const quantities = lesson({
   id: 'electrical-units',
   title: 'Volts, Amps & Watts',
-  description: 'Read the units on a battery label and calculate what one branch draws in a simple model.',
+  description: 'Read a battery label and work out how much power a device uses.',
   start: [
-    'What is the difference between 12 V and 12 A?',
-    'Voltage is a difference in electrical potential between two points. Current is the rate at which charge flows through a path. A battery can have voltage across its terminals even when there is no closed path for external current.',
+    'What’s the difference between 12 V and 12 A?',
+    'Volts measure the electrical push between two points. Amps measure how much charge flows each second. Watts measure power. In a simple DC circuit, a device drawing 2 A at 12 V uses 24 W.',
   ],
   sections: [
     ['Resistance sets the current in this model', 'Resistance is measured in ohms (Ω). For an ideal resistor, voltage equals current times resistance, written V = I × R. Divide 12 V by 6 Ω to get 2 A. Double the resistance with voltage unchanged and the current halves. A running motor also generates a voltage as it turns, so this simple resistor model cannot predict a motor’s full behavior.'],
@@ -72,10 +72,10 @@ const quantities = lesson({
 const branches = lesson({
   id: 'electrical-circuits',
   title: 'Circuits & Branches',
-  description: 'Draw a complete return path and predict which devices lose power when one branch opens.',
+  description: 'Predict which parts lose power when one path breaks.',
   start: [
-    'Why can one motor stop while the others keep working?',
-    'A circuit needs a continuous path out from the supply and back. A break anywhere along one path makes that path open. A distribution device creates parallel branches so current for one mechanism does not have to pass through another mechanism.',
+    'Why can the intake stop while the drive still works?',
+    'Current needs a complete path out from the battery and back. The intake and drive can use separate paths called branches. If the intake branch opens, current stops there while the drive branch can still work.',
   ],
   diagram: [['Positive supply', 'Shared source'], ['Branches', '2 A + 3 A'], ['Return', '5 A total']],
   sections: [
@@ -93,10 +93,10 @@ const branches = lesson({
 const batteries = lesson({
   id: 'battery-safety',
   title: 'Battery Safety',
-  description: 'Recognize the difference between disabled and disconnected, and know when to stop and get help.',
+  description: 'Learn why a disabled robot can still have live wiring and when to get a mentor.',
   start: [
-    'Is a disabled robot safe to rewire?',
-    'No. Disable is a software state. The battery can still supply high current, and wiring can remain energized. Even a battery disconnected from the robot has voltage between its terminals. Treat the battery as an energy source at all times.',
+    'Can I work on the wiring just because the robot is disabled?',
+    'No. Disabled is a software setting. The battery can still supply high current. Even a disconnected battery has voltage across its terminals. Stop and get a trained mentor before handling the battery or wiring.',
   ],
   diagram: [['Disable', 'Stop commands'], ['Isolate', 'Mentor-led procedure'], ['Verify', 'Address stored energy']],
   sections: [
@@ -114,10 +114,10 @@ const batteries = lesson({
 const distribution = lesson({
   id: 'distribution',
   title: 'Power Distribution',
-  description: 'Match a PDH channel to a device, its return and its protection on a wiring plan.',
+  description: 'Read a wiring plan to find which outlet supplies each part of the robot.',
   start: [
-    'How does one battery supply a whole robot?',
-    'The main feed reaches a power distribution device. Common examples are the REV Power Distribution Hub (PDH) and the CTRE Power Distribution Panel (PDP). They have different layouts. Identify the actual model before reading a drawing or interpreting a channel number.',
+    'How does one battery power so many devices?',
+    'The battery feeds a distribution unit. That unit splits power into separate branches. Each numbered output is a channel. Check whether the drawing shows a REV Power Distribution Hub (PDH) or a CTRE Power Distribution Panel (PDP). Their layouts differ.',
   ],
   diagram: [['Battery', 'Main supply'], ['Main breaker', 'Shared protection'], ['PDH', 'Branch protection'], ['Controller', 'Intake load']],
   sections: [
@@ -135,10 +135,10 @@ const distribution = lesson({
 const controllers = lesson({
   id: 'motor-wiring',
   title: 'Motor Controllers',
-  description: 'Identify a controller’s supply, command, motor output and feedback connections.',
+  description: 'Identify what powers a motor, what tells it to turn and what reports movement.',
   start: [
-    'Where does the motor get its energy?',
-    'A motor controller receives power from a protected branch. A separate control signal requests an output. Electronics inside the controller switch power to the motor. Depending on the hardware, feedback can come from an integrated sensor or a separate encoder.',
+    'Can the motor controller have power and still do nothing?',
+    'Yes. The controller needs power and a request to move. It sends power on to the motor. An encoder is a sensor that reports rotation, so you can compare what the code asked for with what happened.',
   ],
   diagram: [['Request', '0.4 duty cycle'], ['Controller', 'Switches power'], ['Motor', 'Turns the shaft'], ['Encoder', 'Reports motion']],
   sections: [
@@ -156,10 +156,10 @@ const controllers = lesson({
 const can = lesson({
   id: 'can-bus',
   title: 'The CAN Bus',
-  description: 'Read the shared data path separately from power and spot a duplicate device address.',
+  description: 'Follow the shared data wires that carry messages between robot devices.',
   start: [
-    'How can one pair of wires talk to several devices?',
-    'CAN stands for Controller Area Network. Devices share a pair called CAN High and CAN Low. Receivers interpret the difference between those signals. A device can listen for messages relevant to it while several other devices use the same network.',
+    'How can several devices use the same two wires?',
+    'CAN is short for Controller Area Network. Devices share a pair of wires called CAN High and CAN Low. The difference between their signals carries messages. Each device listens for the messages it needs.',
   ],
   diagram: [['roboRIO', 'One bus end'], ['Drive', 'Controller ID 3'], ['Intake', 'Controller ID 14'], ['Distribution', 'Other bus end']],
   sections: [
@@ -177,10 +177,10 @@ const can = lesson({
 const switches = lesson({
   id: 'switch-signals',
   title: 'Switches & DIO',
-  description: 'Translate a switch contact into an electrical level, then into a true or false reading.',
+  description: 'Turn a switch reading into a clear answer about whether a piece is present.',
   start: [
-    'Why can pressing a switch produce false?',
-    'A digital input/output port, or DIO, can read a high or low voltage level. In this example a normally open contact connects a roboRIO input signal to ground when pressed. An internal pull-up resistor makes the signal high when the contact is open.',
+    'Why can pressing a switch make Java say false?',
+    'DIO means digital input or output. Here the input reads high when the switch is open. Pressing it connects the signal to ground, so it reads low. Java reports that low level as `false`. Your code can translate it to “pressed.”',
   ],
   sections: [
     ['Read the three layers', 'The physical state is pressed or released. The electrical state is high or low. The program assigns a meaning such as “at bottom”. For this particular switch, pressing closes the contact, pulls the signal low and gives a raw false. Inverting once produces true for at bottom.'],
@@ -197,10 +197,10 @@ const switches = lesson({
 const encoders = lesson({
   id: 'encoder-signals',
   title: 'Encoder Signals',
-  description: 'Read the order of two digital signals to identify motion and direction.',
+  description: 'Read two changing signals to tell which way a wheel turned.',
   start: [
-    'What does the robot actually measure?',
-    'A quadrature encoder produces two repeating signals called A and B. Each changes between low and high. The two signals change at slightly different times, so their order can tell us which way the shaft turned.',
+    'How can a sensor tell forward from backward?',
+    'An encoder sends pulses as a shaft turns. A quadrature encoder sends two signals, A and B. One changes just before the other. Reverse the rotation and the order flips. Count the changes to measure how far it turned.',
   ],
   diagram: [['00', 'Both low'], ['10', 'A rises'], ['11', 'B rises'], ['01', 'A falls']],
   sections: [
@@ -218,10 +218,10 @@ const encoders = lesson({
 const sag = lesson({
   id: 'voltage-drop',
   title: 'Voltage Drop & Brownouts',
-  description: 'Estimate how shared resistance can lower the voltage seen by multiple devices during acceleration.',
+  description: 'Explain why several robot devices can see a voltage dip at the same time.',
   start: [
-    'Why do the lights dip when the drive accelerates?',
-    'A battery and its connections have some resistance. When current rises, more voltage drops across that resistance. The controls can see a lower supply voltage even when their own current barely changes. This temporary decrease is often called voltage sag.',
+    'Why do the lights dim when the robot speeds up?',
+    'The drive motors draw more current as they accelerate. Some voltage is lost across the resistance of the battery and connections. More current means a bigger drop, so other devices may briefly get less voltage too. That dip is called voltage sag.',
   ],
   sections: [
     ['Estimate the drop', 'In this fictional model the unloaded source is 12.6 V. The battery and common wiring together contribute 20 milliohms, or 0.020 Ω. At 100 A the drop is 100 × 0.020 = 2 V. Subtract the drop to estimate 10.6 V at distribution. Real batteries and motors change as the load changes.'],
@@ -238,10 +238,10 @@ const sag = lesson({
 const diagnostics = lesson({
   id: 'electrical-logs',
   title: 'Driver Station Evidence',
-  description: 'Separate a network interruption, a program stop and a power event using a saved timeline.',
+  description: 'Use a recording to tell a lost connection from a stopped program or a power problem.',
   start: [
-    'What does “the robot died” actually mean?',
-    'Start with the time of the symptom. The driver may have lost control, one mechanism may have stopped or the whole robot may have gone offline. The Driver Station has separate indicators for communication, robot code and joysticks. A screenshot taken after recovery loses the sequence.',
+    'What did the driver mean by “the robot died”?',
+    'Ask what stopped first and when. Was it one roller, every control or the connection to the robot? The Driver Station tracks communication, robot code and controllers separately. Compare them at the same time in the saved log.',
   ],
   diagram: [['12.0 s', 'Robot connected'], ['12.2 s', 'Voltage falls'], ['12.3 s', 'Brownout logged'], ['12.6 s', 'Voltage recovers']],
   sections: [
@@ -259,14 +259,14 @@ const diagnostics = lesson({
 const audit = lesson({
   id: 'wiring-audit',
   title: 'Wiring Review',
-  description: 'Reconcile a mechanism diagram, device inventory and fault log before handing a finding to a teammate.',
+  description: 'Make a record that lets another teammate trace the intake on paper.',
   start: [
-    'Can someone else trace the intake from your notes?',
-    'A useful wiring record identifies each device, where its power comes from, how it communicates and what measurement confirms its behavior. A drawing and a dated port list make it possible to compare a fault report with the actual design.',
+    'Could someone else find the right device from your notes?',
+    'Write down the part’s name, which channel supplies power, how it receives commands and which sensor shows movement. Compare those entries with the drawing and the saved readings. Mark anything that disagrees so a mentor can review it.',
   ],
   diagram: [['Power', 'PDH channel 6'], ['Control', 'CAN ID 14'], ['Feedback', 'DIO 2'], ['Evidence', 'Time and value']],
   sections: [
-    ['Build a port map', 'In My Notes, write one row per device. For the simulated intake, list the controller model, branch 6, CAN bus and ID 14, motor and encoder. Give the separate piece switch its own row with DIO 2, normally open contact and the expected raw values. Record who verified the diagram and when.'],
+    ['Build a port map', 'In Team Notes, write one row per device. For the simulated intake, list the controller model, branch 6, CAN bus and ID 14, motor and encoder. Give the separate piece switch its own row with DIO 2, normally open contact and the expected raw values. Record who verified the diagram and when.'],
     ['Review a drawing or team photo', 'Look for unclear labels, exposed conductors, unsupported connectors or cable routes that cross sharp edges and moving mechanisms. Record exactly what is visible. A photograph cannot confirm terminal tightness or electrical continuity. Leave physical checks to a supervised, isolated inspection.'],
     ['Hand off a reproducible finding', 'Suppose a log lists CAN 14 as online, DIO 2 as low and requested output as zero. For the active-low switch, a low input means occupied. The stop could be intentional. Compare the sensor interpretation with the expected mechanism state before suggesting a repair.'],
   ],
@@ -285,7 +285,7 @@ export const electricalStages = [
   },
   {
     title: 'Power & signals',
-    outcome: 'Match distribution channels, motor controllers, CAN addresses and switch signals to one mechanism.',
+    outcome: 'Follow the power, commands and sensor readings for one part of the robot.',
     lessons: [distribution, controllers, can, switches],
   },
   {

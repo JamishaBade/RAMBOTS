@@ -3,10 +3,10 @@ import type { Lesson } from './lessons'
 export const firstProgram: Lesson = {
   id: 'first-program',
   title: 'Your First Java Run',
-  description: 'Turn a button and a sensor into a decision you can run on your computer.',
+  description: 'Make Java decide whether the robot should pick up a game piece.',
   start: [
-    'Where does the program begin?',
-    'Java starts this small program at main and runs its statements from top to bottom. A variable gives a name to a value. A boolean is true or false. A double is a number that can include a fraction. We can use those three ideas to describe when an intake should collect a piece.',
+    'What should happen when I press the button?',
+    'The intake is the part that pulls a game piece into the robot. It should run when you press the button, unless it already has a piece. Start in `main` and follow the lines from top to bottom.',
   ],
   diagram: [['Button', 'Pressed'], ['Sensor', 'Empty'], ['Decision', 'Collect']],
   examples: [{
@@ -43,10 +43,10 @@ export const firstProgram: Lesson = {
 export const methods: Lesson = {
   id: 'methods',
   title: 'Methods & Loops',
-  description: 'Separate a decision from the data it runs on, then replay several inputs in order.',
+  description: 'Check the same driving rule against several recorded joystick positions.',
   start: [
-    'How do I reuse one rule?',
-    'A method takes inputs called parameters and can return a result. An array stores several values in order. Put the rule in a method and use a loop to ask it the same question about each recorded sample. This lets you reproduce a bug without moving a joystick.',
+    'Do I have to write the rule five times?',
+    'Write the rule once in a method. A method is a named piece of code you can call with different inputs. Store five readings in an array, then use a loop to send them through the method one at a time.',
   ],
   diagram: [['Samples', 'Three readings'], ['Method', 'Check each one'], ['Result', 'Two active']],
   examples: [{
@@ -83,10 +83,10 @@ export const methods: Lesson = {
 export const units: Lesson = {
   id: 'units',
   title: 'Units & Ratios',
-  description: 'Convert motor speed to wheel speed without losing a gear ratio or a factor of sixty.',
+  description: 'Work out how fast a wheel moves from the speed of its motor.',
   start: [
-    'What does 3,000 RPM mean at the wheel?',
-    'First identify the shaft the number describes. A 5 to 1 reduction means five motor turns produce one wheel turn. To go from motor revolutions per minute to wheel meters per second, convert time, divide by the reduction and multiply by the distance covered per wheel turn.',
+    'Does a motor turning at 3,000 RPM mean the wheel turns that fast?',
+    'RPM means turns per minute. With a 5 to 1 gear reduction, the motor turns five times for every wheel turn. Divide 3,000 by 5 to get 600 wheel turns per minute. That’s 10 turns each second.',
   ],
   diagram: [['Motor', '3,000 RPM'], ['Per second', '50 turns'], ['Wheel', '10 turns/s'], ['Ground', '3.14 m/s']],
   examples: [{
@@ -120,10 +120,10 @@ export const units: Lesson = {
 export const digital: Lesson = {
   id: 'digital',
   title: 'Digital Sensors',
-  description: 'Turn a raw electrical state into a meaning the rest of your program can trust.',
+  description: 'Make one true-or-false sensor value answer “Do we have a piece?”',
   start: [
-    'Does true mean blocked?',
-    'A digital input reports one of two electrical states. The wiring and device determine which level means a piece is present. First observe both states. Then give the result a name such as hasPiece and keep any inversion inside that method.',
+    'Does true always mean a piece is present?',
+    'A digital sensor gives two possible readings. Depending on the wiring, a blocked sensor might report `false`. Compare the readings with and without a piece. Put the rule in `hasPiece()` so the rest of the code can ask a simple question.',
   ],
   diagram: [['Input high', 'Beam clear'], ['Input low', 'Beam blocked'], ['Logical state', 'hasPiece is true']],
   examples: [{
@@ -157,10 +157,10 @@ public class PieceSensor {
 export const heading: Lesson = {
   id: 'heading',
   title: 'Gyros & Angles',
-  description: 'Calculate the short turn across zero and convert a device heading to a consistent convention.',
+  description: 'Find the shorter way to turn, even when the angle crosses zero.',
   start: [
-    'Why would a robot turn 358 degrees instead of two?',
-    'A heading wraps around a circle. Ordinary subtraction treats 359° and 1° as far apart. A wrapped difference chooses a signed correction within half a turn. For this calculation positive means counterclockwise viewed from above.',
+    'How far is it from 359° to 1°?',
+    'Picture a compass with 0° at the top. One degree takes you from 359° to 0°. One more gets you to 1°. A gyro measures turning. Your code needs to account for the point where the angle wraps around.',
   ],
   diagram: [['Current', '359°'], ['Target', '1°'], ['Short turn', '+2°']],
   examples: [{
@@ -191,10 +191,10 @@ public class Heading {
 export const defaults: Lesson = {
   id: 'defaults',
   title: 'Default Commands',
-  description: 'Let the scheduler return a subsystem to its usual job after a temporary action.',
+  description: 'Let the driver take back control after an automatic action ends.',
   start: [
-    'Who takes over after a command ends?',
-    'A subsystem can have a default command. At the end of a scheduler pass, a free subsystem becomes eligible for its default. A temporary command with that same requirement can interrupt it. The default should usually keep running until something else needs the subsystem.',
+    'What brings the joystick back after the robot finishes turning?',
+    'A default command is the usual job for a subsystem. For example, the drive normally follows the joystick. An automatic turn needs those same wheels, so it can interrupt driving. When the wheels are free, WPILib schedules the usual job again.',
   ],
   diagram: [['Default', 'Request zero'], ['A held', 'Collect'], ['Release', 'Stop and resume default']],
   examples: [{
@@ -223,10 +223,10 @@ driver.a().whileTrue(intake.collect());`,
 export const state: Lesson = {
   id: 'state-machine',
   title: 'State Machines',
-  description: 'Make a mechanism remember what happened last cycle and respond to conflicting inputs in a defined order.',
+  description: 'Make the intake remember whether it’s empty, collecting or full.',
   start: [
-    'Why can the same button mean different things?',
-    'An empty intake can start collecting. An occupied intake should stay stopped even if the driver keeps pressing. A state is a name for the situation you are in. A transition is a rule for choosing the next state. Separating this decision from the output makes every step testable.',
+    'Why can the same button do different things?',
+    'Press A while empty and the rollers start. Press A while full and they stay still. The situation the robot remembers is its state. The rule that moves it from one state to another is a transition.',
   ],
   diagram: [['EMPTY', 'Press collect'], ['SEEKING', 'Piece arrives'], ['HELD', 'Request zero']],
   examples: [{

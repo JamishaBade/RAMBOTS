@@ -49,10 +49,10 @@ const functions: Lesson = {
     ['Current value', 'A fresh double'],
   ],
   title: 'Functional Interfaces',
-  description: 'Use lambdas and method references to pass live joystick values into your robot commands.',
+  description: 'Keep a command reading the joystick as the driver moves it.',
   start: [
     'Why does the stick look frozen?',
-    'The robot builds its controls once at startup. The driver moves the stick later. If you ask for a number during setup and keep using it, your command sees the starting position forever. Give the command a function it can call whenever it needs the latest reading. In Java, a functional interface gives that function a type.',
+    'Imagine the stick starts at zero. Save the number once and it stays zero. Give the command a way to read the stick again and it sees the new position. A `DoubleSupplier` is a Java type for a function that gives you a number whenever you ask.',
   ],
   examples: [
     {
@@ -120,10 +120,10 @@ const commands: Lesson = {
     ['End', 'Finish or cancel'],
   ],
   title: 'Command Basics',
-  description: 'Follow a command from its first scheduler tick to its final cleanup, including interruptions.',
+  description: 'Give the robot one job, like collecting a game piece, and decide when it ends.',
   start: [
-    'Who runs the command?',
-    'A command describes one robot action, such as collecting a piece. The scheduler keeps track of the active actions and gives each a turn every robot loop. Building a command prepares the instructions. Scheduling it puts those instructions to work. This lets an intake run while the driver is steering.',
+    'Who keeps the job running?',
+    'A command is a job with a start, a repeating action and an end. The scheduler is the part of WPILib that runs active jobs each time through the robot loop. Creating a command describes the job. Scheduling it tells WPILib to start it.',
   ],
   examples: [
     {
@@ -214,10 +214,10 @@ const triggers: Lesson = {
     ['Release A', 'Cancel and stop'],
   ],
   title: 'Triggers & Bindings',
-  description: 'Learn how pressing A starts the intake and why releasing A makes it stop.',
+  description: 'Make the intake run while the driver holds A and stop on release.',
   start: [
-    'How does a button become an action?',
-    'A trigger answers a true-or-false question. Is A pressed? Is a piece present? A binding tells WPILib which command to schedule when that answer changes. Use `onTrue` for one action per press, `onFalse` for a release, and `whileTrue` when releasing should cancel the action.',
+    'How does a button start a command?',
+    'A trigger asks a yes-or-no question, like “Is A down?” A binding is the rule that connects the answer to a command. `onTrue` reacts to a press. `onFalse` reacts to a release. `whileTrue` starts on press and cancels a still-running command on release.',
   ],
   examples: [
     {
@@ -285,10 +285,10 @@ const sensors: Lesson = {
     ['Distance', 'About 0.157 m'],
   ],
   title: 'Sensors & Encoders',
-  description: 'Convert raw sensor data into meaningful units and check the direction before using feedback.',
+  description: 'Use a sensor to estimate how far a wheel rolled.',
   start: [
-    'How far did the wheel actually move?',
-    'A speed request tells you what the code asked for. An encoder reports how far a shaft turned. A quadrature encoder sends two pulse signals. Their order tells WPILib the direction, and the count tells you how much rotation occurred. To estimate travel on the floor, you also need the wheel size, gearing and a wheel that is gripping the floor.',
+    'If the code asks for speed, how do we know the wheel moved?',
+    'An encoder is a sensor that counts turns. Two signals arrive in a different order when the wheel reverses. That tells you direction. Multiply wheel turns by the distance around the wheel to estimate travel, assuming it doesn’t slip.',
   ],
   examples: [
     {
@@ -369,10 +369,10 @@ const pid: Lesson = {
     ['Correction', '+0.20 output'],
   ],
   title: 'PID Control',
-  description: 'Calculate a correction from a target and a measurement, then decide when the mechanism has settled.',
+  description: 'Use the distance left to a goal to decide how much to correct.',
   start: [
-    'How does the robot know how much to correct?',
-    'Imagine a lift at 0.50 m with a target, or setpoint, of 0.60 m. It needs another 0.10 m. A feedback controller measures that gap every cycle. P responds to the current error, I accumulates error over time, and D responds to how fast the error changes. Start with P alone in a simulation so you can explain each output.',
+    'If the lift is at 0.50 m and needs to reach 0.60 m, what’s left?',
+    'The target is called the setpoint. The gap of 0.10 m is the error. P reacts to the gap right now. I adds up the error over time. D reacts to how quickly the error changes. Start with P alone in simulation.',
   ],
   examples: [
     {
@@ -455,10 +455,10 @@ const autonomous: Lesson = {
     ['End', 'Request zero'],
   ],
   title: 'Autonomous',
-  description: 'Compose short commands into a timed routine and handle the transition into teleop.',
+  description: 'Plan what the robot should do before the driver takes over.',
   start: [
-    'How does a routine know what comes next?',
-    'Autonomous runs a plan without the driver pressing buttons. Each step needs a clear finish condition. A sequence starts its next command only after the current one finishes. Sketch each action, what makes it end, and what should happen if a sensor never changes.',
+    'How does the robot know when to start the next job?',
+    'In autonomous mode, the robot follows a plan on its own. Each job needs an ending. For example, collect until a sensor sees a piece or the time limit runs out. Then decide what to do in each case.',
   ],
   examples: [
     {
@@ -542,10 +542,10 @@ const debugging: Lesson = {
     ['Sensor', 'Did it move?'],
   ],
   title: 'Debugging & Logs',
-  description: 'Use timestamps to tell whether an input, a binding, or a command caused unexpected behavior.',
+  description: 'Find where a button press stopped reaching the intake.',
   start: [
-    'Where did the signal disappear?',
-    'Suppose the driver presses A and the intake stays still. Work through the chain in order. Did the controller report A? Did the command start? Did the intake receive a request? Did a sensor measure movement? Compare readings from the same moment so the first missing change tells you where to look.',
+    'The driver pressed A. Why didn’t the rollers turn?',
+    'Check the same moment in each recorded signal. Did the controller see A? Did the command start? Did the intake ask for speed? Did the sensor see motion? Start with the first answer that surprised you.',
   ],
   examples: [
     {
@@ -627,31 +627,31 @@ export const stages = [
   },
   {
     title: 'Commands & input',
-    outcome: 'Give a subsystem one owner and predict the effect of an interruption or a lost reading.',
+    outcome: 'Connect a button to the intake and decide which job takes over if two buttons are pressed.',
     lessons: [commands, intakeGuide, triggers, defaults, composition, state],
     lab: pickupLab,
   },
   {
     title: 'Hardware & APIs',
-    outcome: 'Use vendor libraries and design a sensor interface you can replace in tests.',
+    outcome: 'Read a sensor with the manufacturer’s Java code. Use a pretend sensor to test without a robot.',
     lessons: [motors, vendor, spark, talon, cancoder, io],
     lab: feedbackLab,
   },
   {
     title: 'Feedback & motion',
-    outcome: 'Measure error, predict motion and test a controller against a model.',
+    outcome: 'Help the robot reach a goal and correct its motion if it goes too far.',
     lessons: [pid, feedforward, profiles, tuning, sysid, plant],
     lab: loopLab,
   },
   {
     title: 'Mechanisms',
-    outcome: 'Model a lift, intake, arm, shooter and climber with explicit failure cases.',
+    outcome: 'Simulate moving parts and check what happens when one stalls or a sensor disagrees.',
     lessons: [limits, jam, elevator, arm, flywheel, climber],
     lab: readyLab,
   },
   {
     title: 'Drive & navigation',
-    outcome: 'Compute wheel requests, check module alignment and track position on the field.',
+    outcome: 'Turn joystick movements into wheel speeds and estimate where the robot is on the field.',
     lessons: [differential, teleop, swerve, offsets, moduleControl, odometry],
     lab: driveLab,
   },
@@ -663,7 +663,7 @@ export const stages = [
   },
   {
     title: 'Integration & testing',
-    outcome: 'Combine a chooser, commands, logging and repeatable tests in a practice robot.',
+    outcome: 'Put the pieces together in one practice robot and test what happens when the driver takes over.',
     lessons: [dashboard, estimator, coordination, chooser, testing, capstone],
     lab: scoreLab,
   },

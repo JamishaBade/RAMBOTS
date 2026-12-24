@@ -3,10 +3,10 @@ import type { Lesson } from './lessons'
 export const differential: Lesson = {
   id: 'differential',
   title: 'Differential Drive',
-  description: 'Translate forward speed and turning rate into left and right wheel speeds, then check the result in reverse.',
+  description: 'Make the robot turn by changing the speeds of its left and right wheels.',
   start: [
-    'How do two sides make the robot turn?',
-    'A differential drivetrain steers by driving the two sides at different speeds. WPILib uses positive X forward, positive Y left and positive rotation counterclockwise when viewed from above. A standard differential drive cannot move directly sideways. Kinematics is the math that connects the motion of the chassis to the wheels.',
+    'What happens if the right side moves faster?',
+    'When both sides drive forward at the same speed, the robot goes straight. Speed up the right side and the robot curves left. The math that turns a driving request into wheel speeds is called kinematics.',
   ],
   diagram: [['Chassis', '1 m/s forward'], ['Turn left', '1 rad/s'], ['Left side', '0.7 m/s'], ['Right side', '1.3 m/s']],
   examples: [
@@ -54,10 +54,10 @@ System.out.println(limited.omegaRadiansPerSecond);`,
 export const swerve: Lesson = {
   id: 'swerve',
   title: 'Swerve Drive',
-  description: 'Understand why each wheel needs a speed and an angle, and how field-relative driving changes the request.',
+  description: 'Make four wheels point and roll in the directions needed to drive and turn.',
   start: [
-    'Why does swerve need module locations?',
-    'A swerve module drives a wheel and steers it independently. For straight translation every module can point the same way. When the robot turns, each wheel follows a different tangent around the center. WPILib needs each wheel’s position relative to the center to combine translation and rotation.',
+    'Why does each wheel need its own angle?',
+    'A swerve module is one wheel with a motor to drive it and another to steer it. To slide sideways, all four point sideways. To spin in place, each wheel follows a circle around the center. Its spot on the robot determines which way it points.',
   ],
   diagram: [['Driver', 'Field velocity'], ['Heading', 'Convert to robot axes'], ['Kinematics', 'Four speed-angle pairs']],
   examples: [
@@ -108,10 +108,10 @@ System.out.println(targets[0].angle.getDegrees());`,
 export const odometry: Lesson = {
   id: 'odometry',
   title: 'Pose & Odometry',
-  description: 'Estimate position from a gyro and wheel distances and learn why resets must use current readings.',
+  description: 'Estimate where the robot is using wheel movement and turning measurements.',
   start: [
-    'How can a robot remember where it is?',
-    'A pose contains a location and an orientation. Odometry starts with a known pose, then accumulates small changes measured by wheel encoders and a gyro. Because wheel slip and sensor errors accumulate too, the resulting field position is an estimate.',
+    'How can the robot track its location without a camera?',
+    'Start with a known spot and direction. Together those are the robot’s pose. Wheel sensors measure distance and a gyro measures turns. Adding those changes to the last pose is called odometry. A slipping wheel can make the estimate drift.',
   ],
   diagram: [['Start', '(2, 1) m'], ['Travel', '0.5 m forward'], ['Heading', '0 degrees'], ['Pose', '(2.5, 1) m']],
   examples: [
@@ -160,10 +160,10 @@ System.out.println(moved.getY());`,
 export const paths: Lesson = {
   id: 'paths',
   title: 'Trajectory Planning',
-  description: 'Build a small timed path, sample its states and understand what a path follower needs.',
+  description: 'Plan both where the robot should go and when it should get there.',
   start: [
-    'How is a trajectory different from a drawing?',
-    'A path describes the shape of the route. A trajectory adds time, speed and acceleration. A follower compares the desired state for the current time with the estimated robot pose and computes a correction. Generating or sampling a trajectory alone cannot move a robot.',
+    'Is a line on a field map enough to drive the robot?',
+    'A path shows the route. A trajectory adds timing and speed along the route. A follower is code that checks where the robot should be right now, compares that with its estimated position and adjusts the drive request.',
   ],
   diagram: [['Waypoints', 'Where to go'], ['Constraints', 'How fast to travel'], ['Sample', 'Desired state now'], ['Follower', 'Compare with pose']],
   examples: [
@@ -213,10 +213,10 @@ System.out.println(errorX);`,
 export const vision: Lesson = {
   id: 'vision',
   title: 'Vision & AprilTags',
-  description: 'Follow a camera observation from a known tag to a robot pose, then decide whether that observation is usable.',
+  description: 'Use a printed field marker to estimate the robot’s position and direction.',
   start: [
     'How can a camera tell where the robot is?',
-    'An AprilTag is a printed marker with an ID. A field layout tells you the tag’s known pose. A calibrated camera can estimate a transformation from the camera to that tag. Combine it with the camera’s mounting offset to estimate the robot pose. Actual detection runs in a vision pipeline. This lesson starts with its output.',
+    'An AprilTag is a printed pattern with an ID. A field map tells you where that tag is. The camera estimates its distance and angle to the tag. Account for where the camera sits on the robot to work back to the robot’s center.',
   ],
   diagram: [['Field map', 'Known tag pose'], ['Detection', 'Camera to tag'], ['Mount', 'Robot to camera'], ['Result', 'Field to robot']],
   examples: [

@@ -4,10 +4,10 @@ import { intakeGuide } from './intake.ts'
 export const dashboard: Lesson = {
   id: 'networktables',
   title: 'NetworkTables',
-  description: 'Publish robot state to a dashboard and recognize the difference between a new reading, a default and stale data.',
+  description: 'Send a value from your Java program to a screen on the laptop.',
   start: [
-    'How does a number reach a dashboard?',
-    'NetworkTables shares named values across a network. A topic has a path and a data type. A publisher writes values, and a subscriber receives them. Use a dashboard for a quick live check. Save a data log when you need to inspect an entire run afterward.',
+    'How does a speed reading reach the dashboard?',
+    'NetworkTables lets programs share named values. A topic is the name and type of one value. The program sending updates is the publisher. The program listening for them is the subscriber. A dashboard shows those values as numbers, lights or graphs.',
   ],
   diagram: [['Robot', 'Reads the request'], ['Topic', '/Intake/Request'], ['Dashboard', 'Displays a number']],
   examples: [
@@ -65,10 +65,10 @@ public String display() {
 export const testing: Lesson = {
   id: 'testing',
   title: 'Testing Robot Code',
-  description: 'Write repeatable checks for a mechanism rule, then verify the full command in simulation.',
+  description: 'Check that your robot code makes the decisions you intended.',
   start: [
-    'What can I prove without a robot?',
-    'A unit test checks one behavior with known inputs. A simulation test checks how multiple classes work together over time. A passing build checks syntax and types, but it cannot tell whether the code matches the driver’s goal. Write down the expected outcome first.',
+    'If the code builds, why do I still need a test?',
+    'Code can compile perfectly and still run the intake when it’s full. A unit test gives one rule known inputs and checks the result. A simulation lets you see whether several parts work together over time.',
   ],
   diagram: [['Arrange', 'Choose inputs'], ['Act', 'Call the rule'], ['Assert', 'Compare the result']],
   examples: [
@@ -174,10 +174,10 @@ public class RobotContainer {
 export const capstone: Lesson = {
   id: 'capstone',
   title: 'Practice Robot',
-  description: 'Bring your code together in a simulated robot that collects, detects, rejects and runs a short autonomous routine.',
+  description: 'Make a simulated intake collect, stop and reverse in one practice project.',
   start: [
-    'What should a teammate be able to verify?',
-    'Use the same simulated intake throughout. In teleop A requests collection, B represents a detected piece, and X briefly reverses the rollers. Releasing A or reaching the timeout should stop collection. In autonomous the robot attempts one pickup and reports the result. All outputs are stored numbers, so this project needs no physical mechanism.',
+    'What should happen when I press each button?',
+    'Hold A to collect. Press B to pretend the sensor sees a piece. The intake should stop. X briefly reverses it. The roller speed is stored as a number, so you can test all three actions without a motor.',
   ],
   diagram: [['Driver', 'A, B or X'], ['Container', 'Select action'], ['Intake', 'Own request'], ['Console', 'Check transitions']],
   examples: [
@@ -212,7 +212,7 @@ export const capstone: Lesson = {
     ['The reverse pulse never starts', 'Use enabled Teleop with the controller on port 0. Confirm X is mapped correctly and release it before the next test.'],
     ['My teammate gets different results', 'Compare the program version, initial B state, mode and button order. Save an input timeline and the observed request messages in your personal notes.'],
   ],
-  exercise: 'Run all three teleop cases and both autonomous outcomes. Then change the timeout from two seconds to one in Intake. Which tests should change? Write the expected and actual results in My Notes.',
+  exercise: 'Run all three teleop cases and both autonomous outcomes. Then change the timeout from two seconds to one in Intake. Which tests should change? Write the expected and actual results in Team Notes.',
   answer: 'Only attempts that reach the timeout should finish earlier. A release or sensor detection before one second should behave the same. The reverse pulse has its own half-second timeout. For a handoff, record the version, initial mode, sequence of inputs, observations and any unresolved discrepancy.',
   docs: [['Run a simulation', 'wpilib-tools/robot-simulation/introduction'], ['Binding commands', 'commandbased/binding-commands-to-triggers'], ['Compositions', 'commandbased/command-compositions']],
 }

@@ -98,10 +98,10 @@ export const intakeGuide: Lesson = {
     ['Intake', 'Request 0.4'],
   ],
   title: 'Subsystems',
-  description: 'Build a simulated intake from an empty class to a button-controlled mechanism that stops when it detects a game piece.',
+  description: 'Build a pretend intake that starts on a button press and stops when it gets a piece.',
   start: [
-    'What belongs in a subsystem?',
-    'Imagine your intake has two rollers that always turn together. The driver wants one action, “collect.” A subsystem is the Java object that owns the rollers and knows how to start and stop them. A command decides when and for how long to collect. RobotContainer connects the driver’s button to that command. We’ll use a number in place of the rollers so you can test the whole path without a robot.',
+    'Which part of my code controls the rollers?',
+    'A subsystem is the object that controls one part of the robot. Here, `Intake` knows how to start and stop two rollers. A command decides when to run them. `RobotContainer` connects the button to that command. We’ll store a speed in a number so you can test this without motors.',
   ],
   examples: [
     {

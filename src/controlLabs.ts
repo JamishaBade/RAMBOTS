@@ -3,10 +3,10 @@ import type { Lesson } from './lessons'
 export const tuning: Lesson = {
   id: 'tuning',
   title: 'Tuning a Loop',
-  description: 'Predict what a gain will change, then compare two runs with the same starting conditions.',
+  description: 'Compare two simulated runs and decide which one reaches the goal more cleanly.',
   start: [
-    'What counts as a better response?',
-    'Pick a measurable goal. Here we want a simulated position to enter a band within 0.05 m of 1 m and stay there. Overshoot is the distance beyond the goal. Settling time is how long it takes to enter the band for good. A quick first arrival can hide a long oscillation.',
+    'Did the lift stop at 1 m or just pass through it?',
+    'If it reaches 1.08 m, it went 0.08 m too far. That extra distance is overshoot. Settling time is how long it takes to get close enough and stay there. Here, close enough means within 0.05 m of the goal.',
   ],
   diagram: [['Target', '1 meter'], ['Error', 'Goal minus position'], ['Correction', 'Gain × error'], ['Next sample', 'Measure again']],
   examples: [{
@@ -40,10 +40,10 @@ export const tuning: Lesson = {
 export const sysid: Lesson = {
   id: 'sysid',
   title: 'System Identification',
-  description: 'Estimate two feedforward constants from recorded motion and check the estimate against a separate sample.',
+  description: 'Use a roller’s recorded speed and voltage to predict how much power it needs.',
   start: [
-    'Where do the numbers in feedforward come from?',
-    'System identification uses measured input and motion to fit a model. WPILib SysId uses slow ramps called quasistatic tests and quicker steps called dynamic tests in both directions. We will analyze invented data for a horizontal roller, using steady positive speeds so acceleration and gravity drop out.',
+    'How do we know what voltage to ask for?',
+    'Collect pairs of numbers, such as the voltage applied and the speed measured. Use the pattern to make a prediction, then check it against a different pair. This is system identification. We’ll use fictional data, with no motor connected.',
   ],
   diagram: [['Recorded pairs', 'Speed and voltage'], ['Fit', 'Slope and intercept'], ['Check', 'A new sample']],
   examples: [{
@@ -76,10 +76,10 @@ export const sysid: Lesson = {
 export const plant: Lesson = {
   id: 'plant',
   title: 'Mechanism Simulation',
-  description: 'Give a fake motor inertia and close the loop using the measured speed from the previous tick.',
+  description: 'Make a simulated motor take time to speed up and slow down.',
   start: [
-    'Why does an instant fake hide bugs?',
-    'A fake that instantly reports the requested speed always looks ready. A plant is the part of the system being controlled. This tiny plant moves some of the way toward its steady speed each cycle, revealing what happens during acceleration and coast down.',
+    'Why does the test pass when the real wheel would still be speeding up?',
+    'If a fake wheel instantly reports the requested speed, the code never has to wait. A simulation can move the speed partway toward the goal each cycle. The part you’re trying to control, here the wheel and motor, is called the plant.',
   ],
   diagram: [['Voltage', '6 V input'], ['Model', '10% of the gap'], ['Velocity', '0.3 m/s on tick 1']],
   examples: [{

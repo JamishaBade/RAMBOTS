@@ -3,10 +3,10 @@ import type { Lesson } from './lessons'
 export const limits: Lesson = {
   id: 'limits',
   title: 'Limits & Homing',
-  description: 'Establish a reference point and reject simulated movement farther past an endpoint.',
+  description: 'Give a simulated lift a known starting point and check both ends of its travel.',
   start: [
-    'What does zero mean after a restart?',
-    'A relative encoder gives a count, but it may have no idea where the mechanism is. Homing establishes a known reference. A limit switch reports contact at a location. A software limit compares a trusted position with the allowed range. Model them as separate pieces of evidence.',
+    'Does a reading of zero mean the lift is at the bottom?',
+    'A relative encoder counts movement since a starting point. It might start at zero halfway up. Homing means finding a known position first. Then the program can compare the measured height with the allowed range.',
   ],
   diagram: [['Start', 'Position unknown'], ['Reference', 'Confirm lower mark'], ['Ready', 'Check travel limits']],
   examples: [{
@@ -43,10 +43,10 @@ export const limits: Lesson = {
 export const jam: Lesson = {
   id: 'jam',
   title: 'Intake Jams',
-  description: 'Recognize sustained high load and low motion while ignoring a brief startup spike.',
+  description: 'Tell a brief startup surge from a roller that might be stuck.',
   start: [
-    'Why does starting look like a jam?',
-    'A roller can draw current while accelerating from rest. A jam detector combines evidence over time. Here we require a collection request, high measured current and very little measured motion for three consecutive valid samples. All thresholds are fictional test data.',
+    'Why wait for three readings before calling it a jam?',
+    'A roller can briefly draw a lot of current as it starts. Our model looks for three things together. The code is asking it to turn, current is high and the roller barely moves. All three must hold for three good readings in a row.',
   ],
   diagram: [['Collect', 'Request present'], ['Evidence', 'High load + slow'], ['Decision', 'Three in a row']],
   examples: [{
@@ -86,10 +86,10 @@ export const jam: Lesson = {
 export const elevator: Lesson = {
   id: 'elevator',
   title: 'Elevator Position',
-  description: 'Translate a drum encoder into height and constrain a requested pose in a simulated lift.',
+  description: 'Convert motor turns into the height of a simulated lift.',
   start: [
-    'How many centimeters does one motor revolution lift?',
-    'Sketch the transmission from motor to drum to carriage. This model has ten motor turns per drum turn and a cable that moves the carriage directly. Each drum turn winds one circumference. Different rigging or stacked layers of cable change that relationship.',
+    'How far does the lift move in one turn?',
+    'First ask which part turned. Here, ten motor turns make one full turn of the drum that winds the cable. One drum turn pulls in one trip around the drum. In this simple model, the lift moves that same distance.',
   ],
   diagram: [['Encoder', '25 turns above zero'], ['Drum', '2.5 turns'], ['Height', '0.314 m']],
   examples: [{
@@ -128,10 +128,10 @@ export const elevator: Lesson = {
 export const arm: Lesson = {
   id: 'arm',
   title: 'Arm Feedforward',
-  description: 'Use the arm angle to predict how much gravity compensation a model needs.',
+  description: 'Work out why a robot arm needs different amounts of support at different angles.',
   start: [
-    'Why does an arm need more support near horizontal?',
-    'Think about the horizontal distance from the pivot to the center of mass. That distance is largest when the arm is level. It becomes zero directly above the pivot. For an angle measured up from horizontal, the gravity term follows cosine.',
+    'Why is a weight harder to hold with your arm stretched out?',
+    'Gravity has more leverage when the weight is farther sideways from the joint. The same applies to a robot arm. It needs the most support when level and less as it points straight up.',
   ],
   diagram: [['Angle', '60° above level'], ['Cosine', '0.5'], ['Model', 'Half the level term']],
   examples: [{
@@ -166,10 +166,10 @@ export const arm: Lesson = {
 export const flywheel: Lesson = {
   id: 'flywheel',
   title: 'Flywheel Readiness',
-  description: 'Require a stable speed for a measured time before declaring a simulated shooter ready.',
+  description: 'Wait for a spinning wheel to hold its target speed before calling it ready.',
   start: [
-    'Why did one good speed sample trigger a bad shot?',
-    'A wheel can cross the target briefly as it accelerates. A dwell time requires the measured speed to stay close to the target. A fresh sample outside the tolerance starts the wait over. For this exercise the target stays fixed and timestamps increase in milliseconds.',
+    'Why did one good reading give a bad result?',
+    'The wheel can pass through the goal on its way to a higher speed. Require it to stay close for a short time. This waiting period is the dwell time. A reading outside the allowed range restarts the wait.',
   ],
   diagram: [['Speed', 'Within ±2 turns/s'], ['Dwell', '100 ms continuously'], ['Result', 'Ready']],
   examples: [{
@@ -212,10 +212,10 @@ export const flywheel: Lesson = {
 export const climber: Lesson = {
   id: 'climber',
   title: 'Climber Faults',
-  description: 'Compare two simulated position sensors and remember a disagreement until a separate review.',
+  description: 'Use two simulated height readings to catch a mismatch and remember it.',
   start: [
-    'Why remember a fault after the measurements agree again?',
-    'Two sides of a mechanism can drift apart. A later matching measurement could mean recovery, a reset or a second fault. A latched fault preserves evidence until someone investigates. This is a diagnostic exercise using fictional data, with no load or motor control.',
+    'Why keep a warning after both readings match again?',
+    'One side might have caught up, or a sensor might have reset. A latched fault means the warning stays on until someone checks it and clears it. This exercise uses fictional readings only.',
   ],
   diagram: [['Compare', 'Two heights'], ['Detect', 'Invalid or too far apart'], ['Latch', 'Keep the warning']],
   examples: [{
