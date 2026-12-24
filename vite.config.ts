@@ -9,6 +9,7 @@ function connectNotes(server: ViteDevServer | PreviewServer) {
 }
 
 export default defineConfig({
+  base: '/RAMBOTS/',
   plugins: [react(), { name: 'rambots-notes', configureServer: connectNotes, configurePreviewServer: connectNotes }],
   build: {
     rollupOptions: {

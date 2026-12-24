@@ -19,7 +19,7 @@ export function ConnectionFigure({ lessonId }: { lessonId: string }) {
   if (!connection) return null
   const programming = lessonId === connection.programming
   const other = programming ? connection.electrical : connection.programming
-  const src = '/wiring/' + connection.file
+  const src = import.meta.env.BASE_URL + 'wiring/' + connection.file
   const caption = <Caption text={programming ? connection.codeHint : connection.wiringHint} />
   return (
     <figure id="connection" className="connection">
