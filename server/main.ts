@@ -9,11 +9,11 @@ const port = Number(process.env.PORT || 3000)
 
 const server = createServer((request, response) => {
   void api.handle(request, response, () => {
-    if (request.url === '/RAMBOTS') {
-      response.writeHead(302, { Location: '/RAMBOTS/' }).end()
+    if (/^\/rambots(?:\?|$)/i.test(request.url || '')) {
+      response.writeHead(302, { Location: request.url!.replace(/^\/rambots/i, '/RamBots/') }).end()
       return
     }
-    request.url = request.url?.replace(/^\/RAMBOTS\//, '/')
+    request.url = request.url?.replace(/^\/rambots\//i, '/')
     assets(request, response)
   })
 })
