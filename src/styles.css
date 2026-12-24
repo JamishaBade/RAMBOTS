@@ -343,3 +343,23 @@ pre .java, [data-theme="dark"] .java {
   .actions button { padding: 0 10px; }
   .playground h2 { font-size: 16px; }
 }
+
+button.define-term {
+  display: inline; font: inherit; letter-spacing: inherit; text-align: inherit;
+  text-decoration: underline dotted var(--muted); text-underline-offset: 4px;
+}
+button.define-term:hover { color: var(--ink); background: var(--hover); }
+.term-dialog .dialog-body h2 { margin: 0; }
+.term-dialog p { margin: 12px 0 18px; }
+.dictionary { margin-inline: auto; max-width: 770px; }
+.dictionary > .row { padding: 14px 0; color: var(--muted); font-size: 14px; }
+.dictionary > .row button:hover { color: var(--ink); }
+.dictionary > section {
+  display: grid; grid-template-columns: 27% 1fr; gap: 20px;
+  padding: 20px 0; border-top: 1px solid var(--line); align-items: start;
+}
+.dictionary h2 { font-size: 18px; overflow-wrap: anywhere; }
+.dictionary section a { margin-top: 6px; font-size: 14px; width: fit-content; }
+@media (max-width: 600px) {
+  .dictionary > section { grid-template-columns: 1fr; gap: 6px; }
+}

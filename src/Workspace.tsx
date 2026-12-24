@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import {
   ArrowRight, Bookmark, BookOpen, ChevronRight, CodeXml, FolderOpen, Laptop, NotebookPen, Search, X,
 } from 'lucide-react'
@@ -8,6 +8,8 @@ import { connections } from './connections'
 import { ExampleBlock } from './Lesson'
 import { projectFiles } from './project'
 
+import { Dialog } from './Dialog'
+import { terms } from './terms'
 import type { Note } from './notebook'
 
 export const workspace = [
@@ -15,29 +17,11 @@ export const workspace = [
   { id: 'notes', title: 'Team Notes', icon: NotebookPen },
   { id: 'library', title: 'Code Library', icon: CodeXml },
   { id: 'team-code', title: 'Team Code', icon: FolderOpen },
+  { id: 'glossary', title: 'Glossary', icon: BookOpen },
   { id: 'bookmarks', title: 'Bookmarks', icon: Bookmark },
 ]
 
-export function Dialog({ children, close, label, className = '' }: {
-  children: ReactNode
-  close: () => void
-  label: string
-  className?: string
-}) {
-  const modal = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const element = modal.current!
-    element.showModal()
-    element.querySelector<HTMLInputElement>('input')?.focus()
-    return () => element.close()
-  }, [])
-  return (
-    <dialog className={className} ref={modal} aria-label={label} onCancel={event => { event.preventDefault(); close() }}
-      onClick={event => { if (event.target === modal.current) close() }}>
-      <div className="dialog-body">{children}</div>
-    </dialog>
-  )
-}
+export { Dialog } from './Dialog'
 
 function StorageHint() {
   return <p className="storage">Saved only in this browser on this device.</p>
@@ -130,6 +114,8 @@ export function SearchDialog({ notes, edit, close, navigate }: {
     { title: 'Electrical learning path', type: 'Workspace', icon: BookOpen, keywords: ['progress', 'course', 'wiring', 'electronics'], open: () => navigate('electrical') },
     { title: 'Team Notes', type: 'Workspace', icon: NotebookPen, keywords: ['notebook', 'shared', 'my notes'], open: () => navigate('notes') },
     { title: 'Team Code', type: 'Workspace', icon: FolderOpen, keywords: ['season', '2025', '2026', 'project', 'import', 'folder'], open: () => navigate('team-code') },
+    { title: 'Glossary', type: 'Workspace', icon: BookOpen, keywords: ['definitions terms dictionary acronyms'], open: () => navigate('glossary') },
+    ...terms.map(t => ({ title: t.name, type: 'Glossary', icon: BookOpen, keywords: [t.meaning, ...t.aliases], open: () => navigate('glossary/' + t.id) })),
     ...connections.map(item => ({ title: item.title, type: 'Wiring', icon: BookOpen,
       keywords: ['wiring photos diagrams connections', item.alt, item.wiringHint, item.codeHint], open: () => navigate(item.electrical + '/connection') })),
     ...stages.map(stage => ({ title: stage.lab.title, type: 'Project', icon: CodeXml,

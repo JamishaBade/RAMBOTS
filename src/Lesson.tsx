@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, X } from 'lucide-react'
+import { findTerm, termPattern, type Term } from './terms'
+import { Dialog } from './Dialog'
 import { JavaCode } from './JavaCode'
 import { docsRoot, lessons as codeLessons, type Example, type Lesson } from './lessons'
 import type { Course } from './courses'
@@ -13,10 +15,27 @@ import { FileReference, ProjectMap } from './ProjectMap'
 const measurement = /\b((?:CAN ID|DIO|PDH|PWM) \d+|\d+(?:\.\d+)? (?:V|A|W|Ω|mΩ|m\/s|rad\/s|RPM|ms|mm|cm|m|s|turns\/s|milliohms|ticks|cycles|degrees|seconds|volts|amps|watts)(?![\w/]))/g
 
 export function Prose({ text }: { text: string }) {
-  return <p>{text.split('`').map((part, index) => index % 2
-    ? <JavaCode key={index}>{part}</JavaCode>
-    : part.split(measurement).map((value, position) => position % 2
-      ? <strong key={position}>{value}</strong> : value))}</p>
+  const [definition, setDefinition] = useState<Term>()
+  const linked = new Set<string>()
+  return <>
+    <p>{text.split('`').map((part, index) => index % 2
+      ? <JavaCode key={index}>{part}</JavaCode>
+      : part.split(measurement).map((value, position) => position % 2
+        ? <strong key={position}>{value}</strong> : value.split(termPattern).map((word, i) => {
+          const term = i % 2 ? findTerm(word) : undefined
+          if (!term || linked.has(term.id) || linked.size >= 2) return word
+          linked.add(term.id)
+          return <button key={i} className="define-term" aria-haspopup="dialog"
+            title={'Define ' + term.name} onClick={() => setDefinition(term)}>{word}</button>
+        })))}</p>
+    {definition && <Dialog label={definition.name} className="term-dialog" close={() => setDefinition(undefined)}>
+      <div className="row"><h2>{definition.name}</h2>
+        <button className="icon-button" aria-label="Close definition" onClick={() => setDefinition(undefined)}><X /></button>
+      </div>
+      <p>{definition.meaning}</p>
+      <a className="practice-link" href={'#glossary/' + definition.id} onClick={() => setDefinition(undefined)}>Open in Glossary →</a>
+    </Dialog>}
+  </>
 }
 
 export function CodeBlock({ example }: { example: Pick<Example, 'file' | 'code'> }) {

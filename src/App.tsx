@@ -12,6 +12,7 @@ import { useNotebook, type Note, type DeviceNote, type NoteAction } from './note
 
 const keyPrefix = 'robonotes:'
 const TeamCode = lazy(() => import('./TeamCode'))
+const Glossary = lazy(() => import('./Glossary'))
 const shortcut = navigator.platform.includes('Mac') ? '⌘ K' : 'Ctrl K'
 
 function readLocal<Value,>(key: string, fallback: Value): Value {
@@ -207,6 +208,7 @@ export function App() {
         <div className={page?.id === 'team-code' ? 'content wide' : 'content'} key={page ? route : lesson.id}>
           {page?.id === course.id ? <LearningPath course={course} completed={completed} />
             : page?.id === 'setup-prep' ? <SetupPrep route={route} />
+            : page?.id === 'glossary' ? <Suspense fallback={<p role="status">Opening Glossary…</p>}><Glossary route={route} /></Suspense>
             : page?.id === 'team-code' ? <Suspense fallback={<p role="status">Opening Team Code…</p>}><TeamCode /></Suspense>
             : page?.id === 'library' ? <Library route={route} />
             : page?.id === 'notes' ? <TeamNotes book={book} local={notes} open={openNote} signIn={() => setEditing({ action: 'login' })} />
