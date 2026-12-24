@@ -1,47 +1,71 @@
 # Rambots
 
-An FRC study guide built with React DOM, TypeScript and Vite. The programming path has 60 lessons from project folders and Java fundamentals to a simulated match. The electrical path has 12 lessons on robot power, signals and troubleshooting. Each path tracks its own progress.
+Rambots is our team’s guide to Java and wiring for FIRST Robotics Competition (FRC). You can start in your browser without a robot or an account.
 
-## Run locally
+## Try your first exercise
 
-Use Node.js 22.13+ and npm. In this directory, run `npm ci` once to install dependencies, then `npm run dev` to start [Rambots](http://127.0.0.1:5173/RAMBOTS/). If the port is in use, check that link for a running copy first. Keep the terminal open.
+Open the site using your team’s link or [run it on your computer](#run-it-on-your-computer).
 
-Open [Setup Prep](http://127.0.0.1:5173/RAMBOTS/#setup-prep) for Windows, Mac and Ubuntu instructions. The five-step WPILib 2026 walkthrough ends with a live AdvantageScope graph. The following sections cover team repositories, device-specific apps and the Windows Driver Station.
+1. Choose **Practice → Start building**.
+2. Click **Run checks**. You should see **3 of 4 checks passed**. That’s intentional.
+3. The starter code lets the robot move even when something’s wrong. Change one line so it stops when `fault` is true, then run the checks again.
 
-Each platform’s checklist, lesson completion, bookmarks, preferences and older personal notes stay in this browser. Team Code stores imported projects in IndexedDB. Use the same host, port and browser profile to reopen them. Clearing site data removes these local copies.
+If you get stuck, click **Hint**. You can also click a dotted word in a lesson to see what it means.
 
-## Practice and feedback
+## Where to go next
 
-Each of the 72 lessons has a short check with an explanation. Select a dotted word for an in-place definition or use the searchable [Glossary](http://127.0.0.1:5173/RAMBOTS/#glossary). The quick checks are for review. They do not change lesson completion.
+- **Programming → Project Structure** shows which Java file to edit when you want to change a button.
+- **Electrical → Robot Electrical Map** follows power from the battery to a motor.
+- **Team Code** lets you explore a [practice robot](examples/RambotsPractice/README.md). Look for `driver.a()` in [RobotContainer.java](examples/RambotsPractice/src/main/java/frc/robot/RobotContainer.java) to see what happens when you press A.
 
-[Practice](http://127.0.0.1:5173/RAMBOTS/#practice) has 27 editable Java exercises. Try [the first build](http://127.0.0.1:5173/RAMBOTS/#practice/enable), follow all 10 build steps, debug 7 faults, then complete 10 stage projects. Run checks with the button or Ctrl/Command + Enter. Each case shows the inputs, expected result and returned value. The hint is always available. A solution is available after the first attempt.
+## Run it on your computer
 
-The browser interprets a small set of Java statements and numeric expressions locally. It does not run arbitrary code or fully implement Java types, numeric overflow, string identity, loops, imports or library calls. Use **Download my .java file** and run `java FileName.java` with JDK 17 or later for a full Java check. Drafts and passing status stay in this browser. Changing a method clears its passing status until the next successful run.
+Install [Node.js](https://nodejs.org/) 22.13 or newer. If you downloaded this project as a ZIP, unzip it first. Open a terminal in the folder containing `package.json` and run both commands.
 
-Each completed build step offers **Download my robot ZIP**. The ZIP combines your passing methods with the WPILib simulation project. Any missing step uses the sample method named on the download panel. The final build runs `MatchTest.java` with simulated buttons and a stepped clock, so no gamepad is needed for the test. The ten method exercises focus on decisions. You can compare the generated `TimedRobot` class with the command-based example to see two ways to organize a project.
+```sh
+npm ci
+npm run dev
+```
 
-## Practice robot
+Leave the terminal running and [open Rambots](http://127.0.0.1:5173/RAMBOTS/). Next time, just run `npm run dev`. If port 5173 is already in use, try the link first.
 
-[Team Code](http://127.0.0.1:5173/RAMBOTS/#team-code/example) includes an original WPILib 2026 example. Start at Main.java, follow Next through the files, or search for `driver.a()`. **How to run it** opens the project README. **Download project ZIP** packages the files from `examples/RambotsPractice` with the Gradle wrapper. After extracting the archive, open the folder that contains `build.gradle` in WPILib VS Code 2026.
+<details>
+<summary>How do I run my Java code outside the browser?</summary>
 
-This example has a simulated drivetrain, intake, automatic pickup, seven drive checks and a WPILib simulation test. It contains no motor hardware or deployment target. The **Project** menu also includes tank drive, combined mechanisms, swerve kinematics, simulated vision and a full match example. These are original teaching projects with simulated outputs. Choose a year from **Project** to import your own code into this browser. The built-in examples stay separate from saved seasons.
+The browser checks a small set of Java expressions and statements. For a full Java check, choose **Download my .java file**. With JDK 17 or newer installed, run `java FileName.java` in the download folder using the actual filename.
 
-## Team Notes
+For a whole robot, open **Setup Prep** and follow the Windows, Mac or Ubuntu guide. After each passing build step, **Download my robot ZIP** includes your work and fills in skipped steps with sample code. Extract the ZIP and open the folder containing `build.gradle` in WPILib VS Code 2026.
 
-Anyone who can reach [Team Notes](http://127.0.0.1:5173/RAMBOTS/#notes) can read the shared notes. Choose **New note** or **Sign in to edit** and create an account with a nickname and a unique password. Anyone with server access can register. There is no email password reset or team membership check. On shared computers sign out from Team Notes before leaving.
+The final build runs a simulated match without a gamepad. The [practice robot guide](examples/RambotsPractice/README.md) also shows how to try driving and picking up a piece.
 
-Signed-in users can edit any shared note and restore previous versions. Only the original author can delete a note, which also removes its history. Visible notebooks refresh every five seconds and on focus. If a save conflicts, keep the draft as a new note or reopen the latest version. Older personal notes stay under **On this device**. Only **Share a copy** followed by **Share with team** publishes a copy.
+</details>
 
-The local server stores notes, revisions, accounts and sessions in `.rambots/notebook.sqlite`. Keep this directory private. For a backup, stop all server instances before copying the entire `.rambots` directory. Set `RAMBOTS_DATA_DIR` to choose a persistent location outside the web root.
+<details>
+<summary>What gets saved and who can see it?</summary>
 
-## Run the built site
+Your progress, drafts, bookmarks and imported code stay in this browser. Use the same browser profile and site address to find them again. Clearing site data removes these copies.
 
-Run `npm run build` followed by `npm start` to serve the app and notes API at [127.0.0.1:3000](http://127.0.0.1:3000/RAMBOTS/). The development server and built app use the same database by default. Serving only the `dist` folder leaves the notes API unavailable.
+Everyone using the same server can read **Team Notes**. Sign in to write, edit or restore a shared note. Only its author can delete it, which also removes its history. Notes under **On this device** stay private unless you share a copy.
 
-The default address is local to this computer. For team access, use one school-approved server with persistent storage and a shared HTTPS address. Route both `/RAMBOTS/` and `/api/` to the Node service, preserving the original Host header. Restrict network access to the intended audience. Running separate copies on teammates’ laptops creates independent databases.
+Anyone with server access can register. There’s no email password reset. Use a unique password and sign out on shared computers.
 
-Run `npm run check` to check TypeScript. With JDK 17 or newer installed, `npm test` checks the course, import filters, Java exercises and notebook. The notebook tests use temporary data and a separate local port.
+</details>
 
-## Wiring image credits
+<details>
+<summary>For teammates maintaining the site</summary>
 
-The five unmodified images in `public/wiring` are by WPILib contributors, distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) under the [WPILib documentation license](https://github.com/wpilibsuite/wpilib-docs/blob/main/license.txt). The control board, SPARK MAX power input and CAN endpoint photos come from [Introduction to FRC Robot Wiring](https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html). The two diagrams come from [Digital Inputs](https://docs.wpilib.org/en/stable/docs/hardware/sensors/digital-inputs-hardware.html) and [Encoders](https://docs.wpilib.org/en/stable/docs/hardware/sensors/encoders-hardware.html).
+- Run `npm run check` to check TypeScript. Run `npm test` with JDK 17 or newer to test the lessons, Java exercises, imports and notes.
+- Run `npm run build` and then `npm start` to [open the built site](http://127.0.0.1:3000/RAMBOTS/). Team Notes needs the Node server even after the build.
+- To share notes across computers, use one school-approved HTTPS server with persistent storage. Route `/RAMBOTS/` and `/api/` to Node, preserve the original Host header and restrict access to the team.
+- Keep `.rambots/` private. Both local servers use `.rambots/notebook.sqlite` by default. Stop them before copying the entire folder for a backup. Set `RAMBOTS_DATA_DIR` to use another private location outside the web root.
+
+</details>
+
+<details>
+<summary>Wiring image credits</summary>
+
+The five images in `public/wiring` are unmodified works by WPILib contributors, shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) through the [WPILib documentation license](https://github.com/wpilibsuite/wpilib-docs/blob/main/license.txt).
+
+The three photos come from [Introduction to FRC Robot Wiring](https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html). The diagrams come from [Digital Inputs](https://docs.wpilib.org/en/stable/docs/hardware/sensors/digital-inputs-hardware.html) and [Encoders](https://docs.wpilib.org/en/stable/docs/hardware/sensors/encoders-hardware.html).
+
+</details>
