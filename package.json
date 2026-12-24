@@ -8,7 +8,7 @@
     "start": "node --experimental-strip-types server/main.ts",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types tests/course.mjs && npm run test:notes",
+    "test": "node --experimental-strip-types tests/course.mjs && node --experimental-strip-types tests/practice.mjs && npm run test:notes",
     "test:notes": "node --experimental-strip-types tests/notes.mjs",
     "check": "tsc --noEmit"
   },
@@ -21,7 +21,9 @@
     "@codemirror/view": "^6.44.3",
     "@fontsource-variable/inter": "^5.2.8",
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@lezer/common": "1.5.7",
     "@lezer/highlight": "^1.2.5",
+    "@lezer/java": "1.2.4",
     "lucide-react": "^0.553.0",
     "prismjs": "^1.30.0",
     "react": "^19.2.3",
