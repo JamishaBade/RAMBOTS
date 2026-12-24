@@ -12,12 +12,12 @@ import { Dialog } from './Dialog'
 import { projects } from './robotProject'
 import { challenges } from './training'
 import { terms } from './terms'
-import type { Note } from './notebook'
+import { notebookTitle, type Note } from './notebook'
 
 export const workspace = [
   { id: 'setup-prep', title: 'Setup Prep', icon: Laptop },
   { id: 'practice', title: 'Practice', icon: SquareTerminal },
-  { id: 'notes', title: 'Team Notes', icon: NotebookPen },
+  { id: 'notes', title: notebookTitle, icon: NotebookPen },
   { id: 'library', title: 'Code Library', icon: CodeXml },
   { id: 'team-code', title: 'Team Code', icon: FolderOpen },
   { id: 'glossary', title: 'Glossary', icon: BookOpen },
@@ -115,7 +115,7 @@ export function SearchDialog({ notes, edit, close, navigate }: {
     { title: 'Linux setup', type: 'Guide', icon: Laptop, keywords: ['Ubuntu x64 ARM WPILib download install'], open: () => navigate('setup-prep/linux') },
     { title: 'Programming learning path', type: 'Workspace', icon: BookOpen, keywords: ['progress', 'course', 'coding'], open: () => navigate('path') },
     { title: 'Electrical learning path', type: 'Workspace', icon: BookOpen, keywords: ['progress', 'course', 'wiring', 'electronics'], open: () => navigate('electrical') },
-    { title: 'Team Notes', type: 'Workspace', icon: NotebookPen, keywords: ['notebook', 'shared', 'my notes'], open: () => navigate('notes') },
+    { title: notebookTitle, type: 'Workspace', icon: NotebookPen, keywords: ['notebook', 'team notes', 'my notes'], open: () => navigate('notes') },
     { title: 'Team Code', type: 'Workspace', icon: FolderOpen, keywords: ['season', '2025', '2026', 'project', 'import', 'folder'], open: () => navigate('team-code') },
     { title: 'Practice robot · Complete Java project', type: 'Team Code', icon: CodeXml, keywords: ['2026 full example robot code files download zip autonomous intake simulation command'], open: () => navigate('team-code/example') },
     { title: 'Practice', type: 'Workspace', icon: SquareTerminal, keywords: ['exercise debugging build a robot Java challenges'], open: () => navigate('practice') },

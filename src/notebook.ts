@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+// The Pages build has no Node server. Never send notes or credentials to that origin.
+export const deviceOnly = import.meta.env.VITE_STATIC_SITE === 'true'
+export const notebookTitle = deviceOnly ? 'My Notes' : 'Team Notes'
+
 export type Draft = { title: string; body: string; topic: string }
 export type DeviceNote = Draft & { id: string; updated: number }
+export type UpdateDeviceNote = (original?: DeviceNote, replacement?: DeviceNote) => void
 export type Revision = DeviceNote & { version: number; editor: string }
 export type TeamNote = Revision & { author: string }
 export type Note = DeviceNote | TeamNote
@@ -21,6 +26,7 @@ export function errorText(error: unknown) {
 }
 
 async function request<T>(path: string, method = 'GET', payload?: object, tag?: string) {
+  if (deviceOnly) throw new Error('Shared notes require the Rambots server.')
   const headers = new Headers()
   if (payload) headers.set('Content-Type', 'application/json')
   if (tag) headers.set('If-None-Match', tag)
@@ -67,7 +73,7 @@ export function useNotebook(active: boolean) {
   }, [accept])
 
   useEffect(() => {
-    if (!active) return
+    if (deviceOnly || !active) return
     const sync = () => { if (!document.hidden) void refresh() }
     sync()
     const timer = window.setInterval(sync, 5000)

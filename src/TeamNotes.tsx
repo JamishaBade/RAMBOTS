@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { allLessons as lessons } from './courses'
 import { Dialog, matches } from './Workspace'
-import { errorText, loadHistory, type DeviceNote, type Note, type NoteAction, type Notebook, type Revision } from './notebook'
+import { deviceOnly, errorText, loadHistory, notebookTitle, type DeviceNote, type Note, type NoteAction, type Notebook, type Revision, type UpdateDeviceNote } from './notebook'
 import { NoteEditor, SignIn } from './NoteEditor'
 
 function topicName(id: string) {
@@ -50,6 +50,21 @@ export function TeamNotes({ book, local, open, signIn }: {
       setBusy(false)
     }
   }
+  if (deviceOnly) return (
+    <section className="collection notebook">
+      <h1>{notebookTitle}</h1>
+      <p>Notes on GitHub Pages are saved only in this browser. To share notes, open your team’s Rambots server.</p>
+      {local.length ? <>
+        <label className="filter"><Search />
+          <input type="search" placeholder="Search notes…" aria-label="Search notes" value={query} onChange={event => setQuery(event.target.value)} />
+        </label>
+        <NoteList notes={local} open={open} query={query} />
+      </> : <div className="empty">
+        <h2>No notes yet</h2>
+        <button className="primary" onClick={() => open()}>Write your first note</button>
+      </div>}
+    </section>
+  )
   return (
     <section className="collection notebook">
       <div className="row">
@@ -121,9 +136,9 @@ function NoteReader({ book, original, close, edit }: {
             {versions ? 'Hide history' : 'Version history'}
           </button>}
         {!team && <button className="secondary" onClick={() => edit(note)}>Edit on device</button>}
-        <button className="primary" onClick={() => edit(note, !team)}>
+        {!deviceOnly && <button className="primary" onClick={() => edit(note, !team)}>
           {team ? (book.username ? 'Edit note' : 'Sign in to edit') : 'Share a copy'}
-        </button>
+        </button>}
       </div>
       {versions && book.username && <section className="history">
         <h3>Earlier versions</h3>
@@ -141,7 +156,7 @@ function NoteReader({ book, original, close, edit }: {
 
 export function NoteDialog({ selection, book, close, updateLocal }: {
   selection: NoteAction; book: Notebook; close: (message?: string) => void
-  updateLocal: (original: DeviceNote, replacement?: DeviceNote) => void
+  updateLocal: UpdateDeviceNote
 }) {
   const [editing, setEditing] = useState<{ item?: Note; share?: boolean; restore?: Revision }>()
   if (selection.action === 'login') return <SignIn book={book} close={() => close()} done={() => close('Signed in')} />

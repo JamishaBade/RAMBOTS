@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Trash2, X } from 'lucide-react'
 import { courses } from './courses'
 import { Dialog } from './Workspace'
-import { errorText, RequestError, type DeviceNote, type Draft, type Note, type Notebook, type Revision } from './notebook'
+import { deviceOnly, errorText, RequestError, type Draft, type Note, type Notebook, type Revision, type UpdateDeviceNote } from './notebook'
 
 export function SignIn({ book, done, close }: { book: Notebook; done: () => void; close: () => void }) {
   const [register, setRegister] = useState(false)
@@ -54,7 +54,7 @@ export function SignIn({ book, done, close }: { book: Notebook; done: () => void
 
 export function NoteEditor({ original, share, revision, topic, book, close, updateLocal }: {
   original?: Note; share?: boolean; revision?: Revision; topic: string; book: Notebook
-  close: (message?: string) => void; updateLocal: (original: DeviceNote, replacement?: DeviceNote) => void
+  close: (message?: string) => void; updateLocal: UpdateDeviceNote
 }) {
   const [draft, setDraft] = useState<Draft>(revision || original || { title: '', topic, body: '' })
   const [confirm, setConfirm] = useState<'delete' | 'discard'>()
@@ -62,10 +62,10 @@ export function NoteEditor({ original, share, revision, topic, book, close, upda
   const [busy, setBusy] = useState(false)
   const [conflict, setConflict] = useState(false)
   const [reconnect, setReconnect] = useState(false)
-  const local = original && !('author' in original) && !share
+  const local = original ? !('author' in original) && !share : deviceOnly
   const existing = original && 'author' in original ? original : undefined
-  const canDelete = local || existing?.author === book.username
-  const label = local ? 'Edit on device' : share ? 'Share a copy' : revision ? 'Restore version ' + revision.version : existing ? 'Edit note' : 'New team note'
+  const canDelete = !!original && (local || existing?.author === book.username)
+  const label = local ? (original ? 'Edit on device' : 'New note') : share ? 'Share a copy' : revision ? 'Restore version ' + revision.version : existing ? 'Edit note' : 'New team note'
   const dirty = draft.title !== (original?.title || '') || draft.topic !== (original?.topic ?? topic) || draft.body !== (original?.body || '')
   const saveLabel = local ? 'Save on device' : share ? 'Share with team' : revision ? 'Save as latest version' : 'Save note'
 
@@ -85,7 +85,7 @@ export function NoteEditor({ original, share, revision, topic, book, close, upda
     const fields = { title, topic: draft.topic, body: draft.body }
     try {
       if (local) {
-        updateLocal(original, action === 'delete' ? undefined : { ...fields, id: original.id, updated: Date.now() })
+        updateLocal(original, action === 'delete' ? undefined : { ...fields, id: original?.id ?? crypto.randomUUID(), updated: Date.now() })
         close(action === 'delete' ? 'Device note deleted' : 'Saved on this device')
       } else {
         const account = { username: book.username }
@@ -118,7 +118,7 @@ export function NoteEditor({ original, share, revision, topic, book, close, upda
         <h2>{label}</h2>
         <button className="icon-button" disabled={busy} aria-label="Close editor" onClick={dismiss}><X /></button>
       </div>
-      <p className="note-meta">{local ? 'Only this browser can see this copy.' :
+      <p className="note-meta">{local ? 'Saved only in this browser. Anyone using this browser profile can read it.' :
         <>Saving as <strong>{book.username}</strong>. Anyone on this server can read it. {share && 'Your original stays on this device.'}</>}</p>
       <form onSubmit={event => {
         event.preventDefault()

@@ -165,12 +165,12 @@ export function App() {
     setEditing(note ? { action: 'open', note } : { action: 'new', topic: page ? '' : lesson.id })
   }
 
-  function updateLocal(original: DeviceNote, replacement?: DeviceNote) {
-    const current = readLocal<DeviceNote[]>('notes', [])
-    if (!current.some(note => note.id === original.id && note.updated === original.updated)) {
+  function updateLocal(original?: DeviceNote, replacement?: DeviceNote) {
+    const current: DeviceNote[] = JSON.parse(localStorage.getItem(keyPrefix + 'notes') ?? '[]')
+    if (original && !current.some(note => note.id === original.id && note.updated === original.updated)) {
       throw new Error('The device copy changed.')
     }
-    const updated = current.filter(note => note.id !== original.id)
+    const updated = current.filter(note => note.id !== original?.id)
     if (replacement) updated.unshift(replacement)
     localStorage.setItem(keyPrefix + 'notes', JSON.stringify(updated))
     setNotes(updated)
@@ -236,6 +236,7 @@ export function App() {
         }} />}
       {toast && <div className="toast" role="status"><Check />{toast}
         {toast === 'Team note saved' && page?.id !== 'notes' && <a href="#notes" onClick={() => setToast('')}>Team Notes</a>}
+        {toast === 'Saved on this device' && page?.id !== 'notes' && <a href="#notes" onClick={() => setToast('')}>View notes</a>}
       </div>}
     </div>
   )
