@@ -2,6 +2,8 @@ article > section, article dl div { scroll-margin-top: calc(var(--bar) + 22px); 
 article { max-width: 770px; margin: auto; }
 article h2 { margin: 37px 0 10px; }
 .basics h2 { margin-top: 0; }
+.practice-link { font-size: 15px; font-weight: 570; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+article #files p + p, article .basics p + p { margin-top: 12px; }
 article h3 { font-size: 17px; font-weight: 630; letter-spacing: -.018em; margin: 20px 0 5px; }
 .step-label { color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 6px; }
 article :is(ol, ul) { padding: 0 0 0 21px; color: var(--body); line-height: 1.65; margin: 12px 0; }

@@ -5,6 +5,7 @@ import {
 import { allLessons as lessons, courseFor, programming, type Course } from './courses'
 import { LearningPath, LessonMenu } from './LearningPath'
 import { LessonView } from './Lesson'
+import { SetupPrep } from './SetupPrep'
 import { Bookmarks, Dialog, Library, SearchDialog, workspace } from './Workspace'
 import { TeamNotes, NoteDialog } from './TeamNotes'
 import { useNotebook, type Note, type DeviceNote, type NoteAction } from './notebook'
@@ -22,6 +23,7 @@ function readLocal<Value,>(key: string, fallback: Value): Value {
 }
 
 function currentPage() {
+  if (location.hash === '#mac-setup') return 'setup-prep/mac'
   return location.hash.slice(1) || lessons[0].id
 }
 
@@ -124,7 +126,7 @@ export function App() {
     document.title = title + ' · Rambots'
     const target = route.split('/').slice(1).join('/')
     if (!page && target) document.getElementById(target)?.scrollIntoView()
-    else if (!target) window.scrollTo(0, 0)
+    else if (!target || page?.id !== 'library') window.scrollTo(0, 0)
   }, [route, title, page?.id])
 
   function notify(message: string) {
@@ -204,6 +206,7 @@ export function App() {
         </header>
         <div className={page?.id === 'team-code' ? 'content wide' : 'content'} key={page ? route : lesson.id}>
           {page?.id === course.id ? <LearningPath course={course} completed={completed} />
+            : page?.id === 'setup-prep' ? <SetupPrep route={route} />
             : page?.id === 'team-code' ? <Suspense fallback={<p role="status">Opening Team Code…</p>}><TeamCode /></Suspense>
             : page?.id === 'library' ? <Library route={route} />
             : page?.id === 'notes' ? <TeamNotes book={book} local={notes} open={openNote} signIn={() => setEditing({ action: 'login' })} />

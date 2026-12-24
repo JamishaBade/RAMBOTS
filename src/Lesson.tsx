@@ -119,6 +119,7 @@ export function LessonView({ course, lesson, complete, toggle }: { course: Cours
       <section className="basics" id="basics">
         <h2>{lesson.start[0]}</h2>
         <Prose text={lesson.start[1]} />
+        {lesson.id === 'setup' && <p><a className="practice-link" href="#setup-prep">Need the tools? Follow Setup Prep →</a></p>}
         {(!visual || lesson.id === 'lifecycle' || lesson.id === 'encoder-signals') && <LessonSimulator lesson={lesson} />}
         {lesson.sections && <ElectricalDemos id={lesson.id} />}
         {visual && !afterDemo && <ConnectionFigure lessonId={lesson.id} />}

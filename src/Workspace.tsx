@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  ArrowRight, Bookmark, BookOpen, ChevronRight, CodeXml, FolderOpen, NotebookPen, Search, X,
+  ArrowRight, Bookmark, BookOpen, ChevronRight, CodeXml, FolderOpen, Laptop, NotebookPen, Search, X,
 } from 'lucide-react'
 import { lessons as codeLessons, stages, type Lesson } from './lessons'
 import { allLessons as lessons } from './courses'
@@ -11,6 +11,7 @@ import { projectFiles } from './project'
 import type { Note } from './notebook'
 
 export const workspace = [
+  { id: 'setup-prep', title: 'Setup Prep', icon: Laptop },
   { id: 'notes', title: 'Team Notes', icon: NotebookPen },
   { id: 'library', title: 'Code Library', icon: CodeXml },
   { id: 'team-code', title: 'Team Code', icon: FolderOpen },
@@ -119,6 +120,12 @@ export function SearchDialog({ notes, edit, close, navigate }: {
     return 3
   }
   const results = [
+    { title: 'Setup Prep', type: 'Guide', icon: Laptop,
+      keywords: ['download install computer laptop WPILib VS Code applications software GitHub AdvantageScope simulator NetworkTables simulation hardware REV CTRE gamepad Elastic'],
+      open: () => navigate('setup-prep') },
+    { title: 'Windows setup', type: 'Guide', icon: Laptop, keywords: ['Windows PC download install WPILib ISO Driver Station NI FRC Game Tools'], open: () => navigate('setup-prep/windows') },
+    { title: 'Mac setup', type: 'Guide', icon: Laptop, keywords: ['macOS MacBook Apple silicon Xcode Intel ARM WPILib download install'], open: () => navigate('setup-prep/mac') },
+    { title: 'Linux setup', type: 'Guide', icon: Laptop, keywords: ['Ubuntu x64 ARM WPILib download install'], open: () => navigate('setup-prep/linux') },
     { title: 'Programming learning path', type: 'Workspace', icon: BookOpen, keywords: ['progress', 'course', 'coding'], open: () => navigate('path') },
     { title: 'Electrical learning path', type: 'Workspace', icon: BookOpen, keywords: ['progress', 'course', 'wiring', 'electronics'], open: () => navigate('electrical') },
     { title: 'Team Notes', type: 'Workspace', icon: NotebookPen, keywords: ['notebook', 'shared', 'my notes'], open: () => navigate('notes') },
