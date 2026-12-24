@@ -90,7 +90,8 @@ function NoteReader({ book, original, close, edit }: {
   const [versions, setVersions] = useState<Revision[]>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const note = 'author' in original ? book.notes.find(item => item.id === original.id) : original
+  const team = 'author' in original ? book.notes.find(item => item.id === original.id) : undefined
+  const note = 'author' in original ? team : original
   if (!note) return <Dialog label="Note removed" close={close}>
     <p>This note was deleted.</p><button className="secondary" onClick={close}>Close</button>
   </Dialog>
@@ -101,7 +102,6 @@ function NoteReader({ book, original, close, edit }: {
     catch (error) { setError(errorText(error)) }
     finally { setBusy(false) }
   }
-  const team = 'author' in note
   return (
     <Dialog label={note.title} close={close} className="note-dialog">
       <div className="row">
@@ -109,14 +109,14 @@ function NoteReader({ book, original, close, edit }: {
         <button className="icon-button" aria-label="Close note" onClick={close}><X /></button>
       </div>
       <p className="note-meta">
-        {team ? <>By {note.author}{note.version > 1 && <> · Edited by {note.editor}</>}</> : 'On this device'}
+        {team ? <>By {team.author}{team.version > 1 && <> · Edited by {team.editor}</>}</> : 'On this device'}
         {' · '}{new Date(note.updated).toLocaleString()}
       </p>
       {note.topic && <a href={'#' + note.topic} onClick={close}>{topicName(note.topic)}</a>}
       <p className="note-text">{note.body}</p>
       {error && <p role="alert">{error}</p>}
       <div className="actions">
-        {team && book.username && note.version > 1 &&
+        {team && book.username && team.version > 1 &&
           <button className="text-button" disabled={busy} onClick={() => versions ? setVersions(undefined) : history()}>
             {versions ? 'Hide history' : 'Version history'}
           </button>}
