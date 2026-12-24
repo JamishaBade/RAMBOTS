@@ -6,6 +6,7 @@ import { JavaCode } from './JavaCode'
 import { docsRoot, lessons as codeLessons, type Example, type Lesson } from './lessons'
 import type { Course } from './courses'
 import { labFile, type Lab } from './labs'
+import { QuickCheck } from './QuickCheck'
 import { LessonSimulator } from './Simulator'
 import { ElectricalDemos } from './ElectricalDemos'
 import { connectionFor } from './connections'
@@ -163,6 +164,7 @@ export function LessonView({ course, lesson, complete, toggle }: { course: Cours
       </section>
       <section className="exercise" id="practice">
         <h2>Try it yourself</h2>
+        <QuickCheck lesson={lesson} />
         <Prose text={lesson.exercise} />
         <div className="answer">
           <h3>Answer</h3>

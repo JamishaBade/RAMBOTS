@@ -1,0 +1,88 @@
+// Each prompt asks for a specific token or prediction. Longer methods use checkJava.
+type Prompt = [question: string, line: string, answer: string, explanation: string]
+export const quickChecks: Record<string, Prompt> = {
+  project: ['Fill in the package for Intake.java under src/main/java/frc/robot/subsystems.', 'package ___;', 'frc.robot.subsystems', 'Start immediately after the Java source root. Dots separate the folders.'],
+  setup: ['Which Gradle task compiles the project and runs its checks? Use the one-word task from the build command.', './gradlew ___', 'build', 'A build lets you catch errors before opening the simulator.'],
+  'first-program': ['Fill in the Java operator for “and” so both conditions must be true.', 'if (pressed ___ !hasPiece) { request = 0.4; }', '&&', 'If either condition is false, the rollers do not start.'],
+  methods: ['Which Math method gives the magnitude of either a forward or reverse reading?', 'return Math.___(axis) > 0.08;', 'abs', 'Both −0.4 and 0.4 are 0.4 away from center.'],
+  objects: ['Use the Java keyword that tells this wheel to store its own diameter.', '___.diameterMeters = diameterMeters;', 'this', 'The field belongs to the object. The value on the right came from the constructor.'],
+  units: ['How many seconds are in the minute used by RPM? Fill in the divisor.', 'double motorRps = motorRpm / ___;', '60.0', 'At 3,000 RPM the motor makes 50 turns per second.'],
+  lifecycle: ['Name the WPILib method that runs once when driver control begins.', 'public void ___() { teleopCycles = 0; }', 'teleopInit', 'Reset once at entry. A reset inside teleopPeriodic would erase the count every cycle.'],
+  'functional-interfaces': ['Complete the method reference. Enter just the two punctuation marks.', 'DoubleSupplier live = driver___getLeftY;', '::', 'The method runs when the supplier is read. Parentheses would get a single value now.'],
+  controls: ['Choose the MathUtil method that ignores stick drift near zero.', 'double input = MathUtil.___(-rawY, 0.08);', 'applyDeadband', 'An input of 0.03 is inside this deadband and becomes zero.'],
+  digital: ['The beam reads false when blocked. Insert the Java operator for “not”.', 'return ___beam.get();', '!', 'The rest of the robot can now use true to mean a piece is present.'],
+  sensors: ['Name the Encoder method that reads distance after setting the scale.', 'return encoder.___();', 'getDistance', 'Distance per pulse gives this value the units you chose during setup.'],
+  heading: ['Complete the conversion from degrees to the radians expected by angleModulus.', 'double raw = Math.___(goalDeg - currentDeg);', 'toRadians', 'Wrapping in radians lets you find a short turn across the zero boundary.'],
+  commands: ['Which command decorator runs cleanup on both normal completion and interruption?', 'job.___(interrupted -> intake.stop());', 'finallyDo', 'The callback receives a flag telling you whether another event interrupted the job.'],
+  subsystems: ['Which WPILib base class makes this mechanism a registered subsystem?', 'public class Intake extends ___ { }', 'SubsystemBase', 'The subsystem owns the intake state. Commands can reserve it to coordinate access.'],
+  triggers: ['Start collecting on press and cancel on release. Fill in the binding method.', 'driver.a().___(intake.collect());', 'whileTrue', 'If the command finishes early, holding the button does not start it again.'],
+  defaults: ['Make idle the job the scheduler starts whenever the intake is free.', 'intake.___(idle);', 'setDefaultCommand', 'The idle command must require the intake. Another command can take its place.'],
+  composition: ['Both jobs start together. Choose the group that ends when the first listed job finishes.', 'Commands.___(Commands.waitSeconds(1.0), intake.collect());', 'deadline', 'The timer sets the end of the group and interrupts a still-running pickup.'],
+  'state-machine': ['Use the state name from the lesson for a piece already in the intake.', 'if (piece) return State.___;', 'HELD', 'Remembering HELD lets the robot ignore a brief gap in the sensor signal.'],
+  motors: ['Name the MathUtil method that keeps the request inside the interval.', 'request = MathUtil.___(demand, -1.0, 1.0);', 'clamp', 'A request of 1.3 becomes 1.0 and a request of −2 becomes −1.0.'],
+  vendordeps: ['Enter the project folder that holds the vendor library JSON files.', '___/WPILibNewCommands.json', 'vendordeps', 'Gradle reads the files here when resolving the Java libraries.'],
+  spark: ['Set the position scale using the SPARK encoder configuration method.', 'config.encoder.___(metersPerTurn);', 'positionConversionFactor', 'This conversion applies to position. Velocity has a separate scale.'],
+  talon: ['Which status method tells us whether the velocity read succeeded?', 'if (!signal.getStatus().___()) return OptionalDouble.empty();', 'isOK', 'A failed read and a valid reading of zero have different meanings.'],
+  cancoder: ['A forward mark is 0.98 turns and the raw reading is 0.02 turns. Give the shortest signed change in turns.', '', '0.04', 'Subtract to get −0.96 and add one full turn to get +0.04.'],
+  'hardware-io': ['What Java keyword lets Fake provide the behavior of an interface named Height?', 'class Fake ___ Height { public double meters() { return 0; } }', 'implements', 'Code that asks for Height can now use a fake sensor in a test.'],
+  pid: ['The measured height is 0.4 m and the target is 0.6 m. What is the signed error in meters?', '', '0.2', 'Target minus measurement is positive, so a positive gain calls for upward motion in this model.'],
+  feedforward: ['Which method on the feedforward model estimates the voltage for a target speed?', 'return model.___(targetMps);', 'calculate', 'The model uses the requested speed. Feedback can then correct the remaining error.'],
+  profiles: ['Which nested type holds the maximum velocity and acceleration?', 'new TrapezoidProfile.___(1.0, 2.0)', 'Constraints', 'These are motion limits. A State holds a position and velocity at a particular moment.'],
+  tuning: ['For gain 0.5 and error 0.6, what change does this simplified model apply?', 'position += gain * error;', '0.3', 'The model moves halfway toward the target on this update.'],
+  sysid: ['At constant speed the model gives 4.5 V and you measure 4.7 V. Give measured minus predicted in volts.', '', '0.2', 'The positive residual means the model underestimated the required voltage for this sample.'],
+  plant: ['The roller starts at zero with a steady speed of 5. What speed does the first step produce?', 'speed += 0.1 * (steady - speed);', '0.5', 'Each update closes one tenth of the remaining gap.'],
+  limits: ['Positive means up. Complete the comparison that blocks motion into the upper limit.', 'if (upper && request ___ 0) return 0;', '>', 'A negative request can still move the simulated mechanism away from the top.'],
+  jam: ['In this example, how many consecutive stuck readings trigger a jam?', 'return streak == ___;', '3', 'A normal reading breaks the streak. A single current spike cannot trigger this rule.'],
+  elevator: ['The motor moved 25 turns from home. With 10 motor turns per drum turn, how many drum turns occurred?', '', '2.5', 'Subtract the home offset before dividing by 10.'],
+  arm: ['At horizontal, radians is zero. Which trig function gives the largest positive gravity correction here?', 'return 1.2 * Math.___(radians);', 'cos', 'Cosine is 1 at zero and 0 at a quarter turn. This model measures from horizontal.'],
+  flywheel: ['Speed has stayed in range from 50 ms to 150 ms. Give the result as true or false.', 'return nowMs - since >= 100;', 'true', 'Exactly 100 ms meets the deadline because equality is included.'],
+  climber: ['The sides read 0.20 m and 0.25 m. Is this simulated fault test true or false?', 'Math.abs(left - right) > 0.03', 'true', 'The 0.05 m difference exceeds the limit. This example remembers the fault even after the sides line up.'],
+  differential: ['Name the method that turns chassis motion into left and right wheel speeds.', 'var wheels = drive.___(request);', 'toWheelSpeeds', 'The track width determines how much wheel speed must differ for a given turn.'],
+  'teleop-drive': ['In this mixer, forward is 0.8 and positive turn is left at 0.6. What is the raw right request before scaling?', 'double right = forward + turn;', '1.4', 'Divide both requests by 1.4 to keep their ratio while fitting the output range.'],
+  swerve: ['Fill in the kinematics method that produces one speed and angle per module.', 'var states = drive.___(new ChassisSpeeds(1, 0, 0));', 'toSwerveModuleStates', 'The output order matches the module locations passed to the constructor.'],
+  'swerve-offsets': ['Raw angle is 355° and the forward offset is 5°. Give the corrected angle in the range −180 to 180 degrees.', '', '-10', 'Subtract 5 to get 350, then subtract 360 to wrap it near zero.'],
+  'module-control': ['Which method can reverse drive speed to avoid a long steering turn?', 'next.___(current);', 'optimize', 'From zero, aiming at −10° and reversing drive can replace a 170° turn.'],
+  odometry: ['The robot starts at x = 2 m facing along +x. Both wheel distances rise from 3 m to 3.5 m. What is the new x in meters?', '', '2.5', 'Both wheels moved 0.5 m. Use their changes since the starting readings.'],
+  autonomous: ['Choose the command group that runs each job after the last one finishes.', 'Commands.___(pickup, pause, release);', 'sequence', 'If pickup never finishes, pause cannot start. A timeout can bound the pickup.'],
+  paths: ['Read the planned duration of a WPILib trajectory in seconds.', 'double duration = path.___();', 'getTotalTimeSeconds', 'A trajectory specifies timing as well as geometry.'],
+  pathplanner: ['Which method links the marker name to the command before loading the auto?', 'NamedCommands.___("Pickup", pickup);', 'registerCommand', 'The name must match what the path file uses.'],
+  vision: ['A tag is at x = 5 m and the camera is 2 m behind it. The camera sits 0.3 m ahead of the robot center. What is the center’s x in meters?', '', '2.7', 'Subtract the camera-to-tag distance and then the camera offset from the tag position.'],
+  photonvision: ['Which camera method retrieves the unread frames in this loop?', 'var frames = camera.___();', 'getAllUnreadResults', 'Read once per loop and check for an empty list before picking a frame.'],
+  limelight: ['Use the helper that checks for a valid target before reading its horizontal angle.', 'if (!LimelightHelpers.___(name)) return OptionalDouble.empty();', 'getTV', 'A horizontal angle of zero may mean perfectly centered. It cannot establish visibility by itself.'],
+  networktables: ['Which method sends the new number through a DoublePublisher?', 'requestPublisher.___(getRequestedSpeed());', 'set', 'Keep the publisher and update its value whenever the request changes.'],
+  estimator: ['Choose the timestamp variable, capture or now, that belongs with the camera pose.', 'filter.addVisionMeasurement(pose, ___);', 'capture', 'The observation describes where the robot was when the frame was captured.'],
+  coordination: ['Choose the command group that stops the spin job when the scoring decision ends.', 'Commands.___(decision, spin);', 'deadline', 'The first command determines when this parallel group ends.'],
+  'auto-chooser': ['Which method reads the driver’s selection from a SendableChooser?', 'Command chosen = menu.___();', 'getSelected', 'Read the choice when autonomous starts. Provide a fallback if no selection is available.'],
+  testing: ['The button is true and the piece sensor is true. Give the result as true or false.', 'return button && !hasPiece;', 'false', 'A test for an already-full intake catches code that only checks the button.'],
+  capstone: ['Complete the command decorator that limits reverse to half a second.', 'reject.___(0.5);', 'withTimeout', 'When the deadline interrupts the job, the end action stops the simulated intake.'],
+  debugging: ['Which method writes one more joystick reading into a DoubleLogEntry?', 'axisLog.___(driver.getLeftY());', 'append', 'A sequence of samples lets you compare when the stick moved and when the output changed.'],
+  git: ['Complete the Git command that shows just the changes staged for commit. Use the flag from the example.', 'git diff ___', '--staged', 'Review these changes before creating the commit.'],
+  review: ['Both buttons are pressed. What number should this particular policy return?', 'if (collect && eject) return 0;', '0', 'This design stops on a conflict. Compare it with the reverse-priority policy in the debugging exercise.'],
+  triage: ['The driver presses A, but enabled is false. Which variable blocks the first check?', 'if (!___) return "Check mode";', 'enabled', 'Find the earliest missing condition in the trace before changing the intake code.'],
+  replay: ['Previously full is true. The current beam sample is false. What is full after this line?', 'full = full || beam[tick];', 'true', 'This replay remembers a detection across a brief sensor dropout.'],
+  'final-project': ['A piece was detected at 20 ms. The beam flickers off at 40 ms while collect stays pressed. Fill the expected roller speed.', 'new Sample(40, true, false, ___)', '0', 'The pickup remembers the earlier detection, so the rollers stay stopped.'],
+  'robot-power': ['Which computer runs the Java code on an FRC robot?', '', 'roboRIO', 'This computer reads the inputs and sends requests to the controllers.'],
+  'electrical-units': ['A simulated load draws 3 A at 12 V. Give its power in watts.', '', '36', 'Multiply voltage by current.'],
+  'electrical-circuits': ['An ideal parallel branch loses its return path. How many amps flow in that open branch?', '', '0', 'Current needs a complete path. The other parallel branch can still have a path.'],
+  'battery-safety': ['The Driver Station says disabled. Does that prove the battery is disconnected? Enter yes or no.', '', 'no', 'Software state cannot confirm electrical isolation. Follow your team’s supervised safety procedure.'],
+  distribution: ['What three-letter abbreviation identifies the Power Distribution Hub?', '', 'PDH', 'A PDH channel identifies a power circuit. A CAN ID identifies a device on a data bus.'],
+  'motor-wiring': ['The log shows request 0.4 and applied output 0. Which number represents the controller’s reported output?', '', '0', 'A request tells you what the program asked for. The controller reports what it actually applied.'],
+  'can-bus': ['Two identical controllers on one bus both have ID 3. Does moving one to a different power channel resolve the ID conflict? Enter yes or no.', '', 'no', 'The data address is independent of the power channel.'],
+  'switch-signals': ['A switch is active-low. When pressed, is the raw digital reading true or false?', '', 'false', 'An active-low switch reads low when active. The code can invert it once.'],
+  'encoder-signals': ['Count the transitions in this quadrature sequence. Start at the first pair.', '00 → 01 → 11 → 10 → 00', '4', 'Each transition changes one bit, and four transitions bring you back to the first state.'],
+  'voltage-drop': ['In the simulation, 100 A passes through 0.02 Ω. Give the voltage drop in volts.', '', '2', 'Multiply current by resistance to find the drop along this path.'],
+  'electrical-logs': ['Voltage and communication look normal, but Robot Code is false. Is the program reported running? Enter yes or no.', '', 'no', 'A working data connection can coexist with a stopped program.'],
+  'wiring-audit': ['The inventory says intake on PDH 6 and the chart says PDH 9. Do the records agree? Enter yes or no.', '', 'no', 'Resolve the mismatch with the team before using the chart as evidence about the intake.'],
+}
+
+export function accepts(lesson: string, entry: string) {
+  const answer = quickChecks[lesson][2]
+  const input = entry.trim().replaceAll('−', '-')
+  if (!input) return false
+  if (Number.isFinite(Number(answer))) return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(input) && Number(input) === Number(answer)
+  if (['yes', 'no', 'true', 'false'].includes(answer) || ['robot-power', 'distribution'].includes(lesson)) {
+    return input.toLowerCase() === answer.toLowerCase()
+  }
+  if (lesson === 'git' && input === '--cached') return true
+  return input === answer || (/^[a-zA-Z]\w*$/.test(answer) && input === answer + '()')
+}
