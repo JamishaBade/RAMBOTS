@@ -56,6 +56,16 @@ console.log('Passed course structure and import checks')
 
 const directory = mkdtempSync(join(tmpdir(), 'rambots-labs-'))
 try {
+  const project = 'examples/RambotsPractice/src/'
+  const compile = spawnSync('javac', ['--release', '17', '-d', directory,
+    project + 'main/java/frc/robot/Constants.java',
+    project + 'main/java/frc/robot/DriveMath.java',
+    project + 'test/java/frc/robot/PracticeChecks.java',
+  ], { encoding: 'utf8' })
+  assert.equal(compile.status, 0, compile.stderr)
+  const practice = spawnSync('java', ['-cp', directory, 'frc.robot.PracticeChecks'], { encoding: 'utf8' })
+  assert.equal(practice.status, 0, practice.stderr)
+  console.log(practice.stdout.trim())
   for (const { lab } of stages) {
     for (const solved of [false, true]) {
       const { file, code } = labFile(lab, solved)

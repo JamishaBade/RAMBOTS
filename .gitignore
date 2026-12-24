@@ -3,3 +3,8 @@ dist/
 .DS_Store
 *.log
 .rambots/
+examples/*/.gradle/
+examples/*/build/
+examples/*/bin/
+examples/*/networktables.json
+examples/*/simgui*.json
