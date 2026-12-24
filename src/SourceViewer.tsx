@@ -8,7 +8,7 @@ import { json } from '@codemirror/lang-json'
 import { tags } from '@lezer/highlight'
 import type { SourceFile } from './teamStore'
 
-const syntax = HighlightStyle.define([
+export const syntax = HighlightStyle.define([
   { tag: [tags.keyword, tags.operator, tags.bool, tags.null], color: 'var(--keyword)' },
   { tag: [tags.className, tags.typeName, tags.namespace], color: 'var(--type)' },
   { tag: [tags.function(tags.variableName), tags.function(tags.propertyName), tags.propertyName], color: 'var(--method)' },
@@ -26,7 +26,9 @@ function language(path: string) {
 
 export type Jump = { line: number; term: string }
 
-export function SourceViewer({ file, jump }: { file: SourceFile; jump?: Jump }) {
+export function SourceViewer({ file, jump, explanation, next, select }: {
+  file: SourceFile; jump?: Jump; explanation?: string; next?: SourceFile; select: (file: SourceFile) => void
+}) {
   const host = useRef<HTMLDivElement>(null)
   const editor = useRef<EditorView | null>(null)
   const [copy, setCopy] = useState('Copy')
@@ -93,6 +95,10 @@ export function SourceViewer({ file, jump }: { file: SourceFile; jump?: Jump }) 
         <button onClick={copyFile} aria-live="polite">{copy}</button>
       </div>
       <div className="source-location">{file.path}</div>
+      {explanation && <div className="source-help">
+        <p>{explanation}</p>
+        {next && <button onClick={() => select(next)}>Next · {next.path.split('/').at(-1)} →</button>}
+      </div>}
       <div ref={host} className="source-editor java" />
     </div>
   )

@@ -6,6 +6,16 @@
 .team-header h1 { margin: 0 10px 0 0; font-size: 33px; }
 .team-header label { font-size: 14px; color: var(--muted); }
 .team-header select { font-size: 14px; font-weight: 550; padding: 7px 10px; border-radius: 6px; }
+.example-download { margin-left: auto; }
+.example-files { display: none; }
+.team-code > p.practice-intro { margin: 12px 0 14px; max-width: 84ch; font-size: 15px; }
+.practice-links { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.team-code .text-button, .source-help button { font-size: 14px; padding: 5px 2px; }
+.team-code .text-button:hover, .source-help button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.practice-links .text-button { margin-left: auto; }
+.source-help { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 10px 15px; border-bottom: 1px solid var(--line); background: var(--side); }
+.source-help p { font-size: 14px; line-height: 1.48; }
+.source-help button { text-align: left; font-size: 13px; flex-shrink: 0; }
 .team-code > .storage { margin: 9px 0 18px; }
 .import-controls { margin-bottom: 16px; }
 .import-controls span, .local-actions { margin-left: auto; font-size: 13px; color: var(--muted); }
@@ -84,4 +94,15 @@
   .source-actions strong { width: 100%; }
   .source-location { padding: 6px 11px; }
   .source-editor .cm-editor { font-size: 12px; }
+  .team-header label { max-width: 100%; }
+  .team-header select { max-width: 100%; min-width: 0; }
+  .example-download, .practice-links .text-button { margin-left: 0; }
+  .source-help { padding: 10px 12px; align-items: start; gap: 6px; flex-direction: column; }
+  .source-help p { font-size: 13px; }
+  .practice-links .secondary { padding-inline: 10px; }
+  .source-workspace:has(.source-help) .source-view { height: max(530px, 70dvh); }
+  .source-workspace { scroll-margin-top: calc(var(--bar) + 10px); }
+  .example-files { display: flex; justify-content: space-between; font-size: 14px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .example-files[aria-expanded=false] + .source-tree-view { display: none; }
+  .example-files[aria-expanded=true] + .source-tree-view { max-height: 50dvh; }
 }

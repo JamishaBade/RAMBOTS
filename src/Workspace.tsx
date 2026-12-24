@@ -9,6 +9,7 @@ import { ExampleBlock } from './Lesson'
 import { projectFiles } from './project'
 
 import { Dialog } from './Dialog'
+import { projects } from './robotProject'
 import { terms } from './terms'
 import type { Note } from './notebook'
 
@@ -114,7 +115,9 @@ export function SearchDialog({ notes, edit, close, navigate }: {
     { title: 'Electrical learning path', type: 'Workspace', icon: BookOpen, keywords: ['progress', 'course', 'wiring', 'electronics'], open: () => navigate('electrical') },
     { title: 'Team Notes', type: 'Workspace', icon: NotebookPen, keywords: ['notebook', 'shared', 'my notes'], open: () => navigate('notes') },
     { title: 'Team Code', type: 'Workspace', icon: FolderOpen, keywords: ['season', '2025', '2026', 'project', 'import', 'folder'], open: () => navigate('team-code') },
+    { title: 'Practice robot · Complete Java project', type: 'Team Code', icon: CodeXml, keywords: ['2026 full example robot code files download zip autonomous intake simulation command'], open: () => navigate('team-code/example') },
     { title: 'Glossary', type: 'Workspace', icon: BookOpen, keywords: ['definitions terms dictionary acronyms'], open: () => navigate('glossary') },
+    ...projects.slice(1).map(p => ({ title: p.title, type: 'Team Code', icon: FolderOpen, keywords: [p.description, 'simulation example zip'], open: () => navigate('team-code/' + p.id) })),
     ...terms.map(t => ({ title: t.name, type: 'Glossary', icon: BookOpen, keywords: [t.meaning, ...t.aliases], open: () => navigate('glossary/' + t.id) })),
     ...connections.map(item => ({ title: item.title, type: 'Wiring', icon: BookOpen,
       keywords: ['wiring photos diagrams connections', item.alt, item.wiringHint, item.codeHint], open: () => navigate(item.electrical + '/connection') })),

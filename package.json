@@ -24,6 +24,7 @@
     "@lezer/common": "1.5.7",
     "@lezer/highlight": "^1.2.5",
     "@lezer/java": "1.2.4",
+    "fflate": "0.8.4",
     "lucide-react": "^0.553.0",
     "prismjs": "^1.30.0",
     "react": "^19.2.3",

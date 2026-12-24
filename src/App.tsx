@@ -209,7 +209,7 @@ export function App() {
           {page?.id === course.id ? <LearningPath course={course} completed={completed} />
             : page?.id === 'setup-prep' ? <SetupPrep route={route} />
             : page?.id === 'glossary' ? <Suspense fallback={<p role="status">Opening Glossary…</p>}><Glossary route={route} /></Suspense>
-            : page?.id === 'team-code' ? <Suspense fallback={<p role="status">Opening Team Code…</p>}><TeamCode /></Suspense>
+            : page?.id === 'team-code' ? <Suspense fallback={<p role="status">Opening Team Code…</p>}><TeamCode route={route} /></Suspense>
             : page?.id === 'library' ? <Library route={route} />
             : page?.id === 'notes' ? <TeamNotes book={book} local={notes} open={openNote} signIn={() => setEditing({ action: 'login' })} />
             : page?.id === 'bookmarks' ? <Bookmarks saved={saved} />

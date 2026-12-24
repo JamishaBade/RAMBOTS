@@ -171,6 +171,7 @@ function TeamTools({ system }: { system: System }) {
   return <>
     <section className="prep-extra">
       <h2>When you join the team project</h2>
+      <p>No team folder yet? <a href="#team-code/example">Open the complete example in Team Code</a>. Choose <strong>Download project ZIP</strong>, extract it and open the folder in WPILib VS Code. You can skip Git for this example.</p>
       <p>For your school’s project, ask which season and branch the team uses. A branch is a version of the project you can work on separately.</p>
       <ol>
         <li><strong>Get Git.</strong> Git tracks changes. GitHub stores the team’s shared copy online. {system === 'windows'
