@@ -9,13 +9,17 @@ const port = Number(process.env.PORT || 3000)
 
 const server = createServer((request, response) => {
   void api.handle(request, response, () => {
-    if (/^\/rambots(?:\?|$)/i.test(request.url || '')) {
-      response.writeHead(302, { Location: request.url!.replace(/^\/rambots/i, '/RamBots/') }).end()
+    const url = request.url ?? '/'
+    // Keep bookmarks from earlier local builds working.
+    const prefix = /^\/(?:ramcodes|rambotcodes|rambots)(?=\/|\?|$)/i
+    const local = url.replace(prefix, '')
+    if (!local || local.startsWith('?')) {
+      response.writeHead(302, { Location: '/RamCodes/' + local }).end()
       return
     }
-    request.url = request.url?.replace(/^\/rambots\//i, '/')
+    request.url = local
     assets(request, response)
   })
 })
 server.once('close', api.close)
-server.listen(port, host, () => console.log(`Rambots running at http://${host}:${port}`))
+server.listen(port, host, () => console.log(`RamCodes running at http://${host}:${port}/RamCodes/`))

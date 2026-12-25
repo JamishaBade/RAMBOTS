@@ -1,4 +1,4 @@
-# Rambots Practice
+# RamCodes Practice
 
 This is a fictional 2026 WPILib project for learning Java. It uses simulated numbers for the two sides of a drivetrain and the rollers of an intake. It has no motor hardware, robot address or deployment target.
 
@@ -14,7 +14,7 @@ This is a fictional 2026 WPILib project for learning Java. It uses simulated num
 
 ## Run it
 
-Extract the ZIP. In WPILib VS Code 2026, open the RambotsPractice folder containing build.gradle. The project uses Java 17 and GradleRIO 2026.1.1. Stay online for the first build.
+Extract the ZIP. In WPILib VS Code 2026, open the extracted folder containing build.gradle. The project uses Java 17 and GradleRIO 2026.1.1. Stay online for the first build.
 
 Run **WPILib: Build Robot Code** from the command palette. The build runs seven wheel checks and a simulated match. You can also run `./gradlew build` in a macOS or Linux terminal, or `.\gradlew.bat build` in Windows PowerShell. If the Mac or Linux file has lost its execute permission, use `sh gradlew build`.
 

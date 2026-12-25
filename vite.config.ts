@@ -9,7 +9,10 @@ function connectNotes(server: ViteDevServer | PreviewServer) {
 }
 
 export default defineConfig({
-  base: '/RambotCodes/',
+  // Pages serves the build under the repository name, including its capitalization.
+  base: process.env.GITHUB_REPOSITORY && process.env.VITE_STATIC_SITE === 'true'
+    ? '/' + process.env.GITHUB_REPOSITORY.split('/').at(-1) + '/'
+    : '/RamCodes/',
   plugins: [react(), { name: 'rambots-notes', configureServer: connectNotes, configurePreviewServer: connectNotes }],
   build: {
     rollupOptions: {

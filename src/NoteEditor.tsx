@@ -16,7 +16,7 @@ export function SignIn({ book, done, close }: { book: Notebook; done: () => void
         <button className="icon-button" aria-label="Close" disabled={busy} onClick={close}><X /></button>
       </div>
       <p>{register ? 'Pick a nickname for this server. It will appear on your notes and edits.'
-        : 'Use your Rambots account to add or edit team notes.'}</p>
+        : 'Use your RamCodes account to add or edit team notes.'}</p>
       <form onSubmit={async event => {
         event.preventDefault()
         if (busy) return

@@ -1,4 +1,4 @@
-name: Build and publish Rambots
+name: Build and publish RamCodes
 
 on:
   push:

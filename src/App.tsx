@@ -31,9 +31,9 @@ function currentPage() {
 
 function BrandLink({ compact = false, close }: { compact?: boolean; close?: () => void }) {
   return (
-    <a className={compact ? 'compact-brand' : undefined} href={'#' + lessons[0].id} onClick={close} aria-label="Rambots">
+    <a className={compact ? 'compact-brand' : undefined} href={'#' + lessons[0].id} onClick={close} aria-label="RamCodes">
       <img className="ram-mark" src={import.meta.env.BASE_URL + 'rambots.png'} alt="" width="38" height="25" />
-      <span>RambotsCode</span>
+      <span>RamCodes</span>
     </a>
   )
 }
@@ -125,7 +125,7 @@ export function App() {
   }, [editing])
 
   useEffect(() => {
-    document.title = title + ' · Rambots'
+    document.title = title + ' · RamCodes'
     const target = route.split('/').slice(1).join('/')
     if (!page && target) document.getElementById(target)?.scrollIntoView()
     else if (!target || page?.id !== 'library') window.scrollTo(0, 0)

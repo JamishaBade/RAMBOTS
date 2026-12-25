@@ -219,7 +219,7 @@ export function makeProject(template: Season, id: string, work: Record<string, s
   const moduleDemo = id === 'swerve-demo'
   if (!level && !moduleDemo) return template
   const steps = buildSteps.slice(0, level)
-  const name = moduleDemo ? 'RambotsSwerve' : 'RambotsBuild' + level
+  const name = moduleDemo ? 'RamCodesSwerve' : 'RamCodesBuild' + level
   const files: SourceFile[] = template.files.filter(file =>
     file.path === root + 'Main.java' || (!file.path.startsWith('src/') && file.path !== 'README.md'))
   const add = (path: string, text: string) => files.push({ path, text })

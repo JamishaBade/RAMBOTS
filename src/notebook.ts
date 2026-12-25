@@ -22,11 +22,11 @@ export class RequestError extends Error {
 }
 
 export function errorText(error: unknown) {
-  return error instanceof RequestError ? error.message : 'Could not reach the Rambots server. Try again.'
+  return error instanceof RequestError ? error.message : 'Could not reach the RamCodes server. Try again.'
 }
 
 async function request<T>(path: string, method = 'GET', payload?: object, tag?: string) {
-  if (deviceOnly) throw new Error('Shared notes require the Rambots server.')
+  if (deviceOnly) throw new Error('Shared notes require the RamCodes server.')
   const headers = new Headers()
   if (payload) headers.set('Content-Type', 'application/json')
   if (tag) headers.set('If-None-Match', tag)

@@ -119,7 +119,7 @@ function PracticeSteps({ system }: { system: System }) {
     </div>
     <Step number={1} {...progress} result="I know which download matches my computer.">
       <Compatibility system={system} />
-      <p className="prep-hint"><strong>School computer or Chromebook?</strong> You can read lessons and try the examples in Rambots. For the desktop tools, use a supported computer where your school allows installation.</p>
+      <p className="prep-hint"><strong>School computer or Chromebook?</strong> You can read lessons and try the examples in RamCodes. For the desktop tools, use a supported computer where your school allows installation.</p>
     </Step>
     <Step number={2} {...progress} result="I can see the WPILib commands.">
       <Installation system={system} palette={palette} />
@@ -182,7 +182,7 @@ function TeamTools({ system }: { system: System }) {
         <li><strong>Match the year.</strong> Check the GradleRIO version in <code>build.gradle</code>. For a 2025 project, use the <Link href={release}>2025 WPILib tools</Link> unless the team is upgrading. Different years can stay installed together.</li>
         <li><strong>Build before editing.</strong> Keep the project’s <code>vendordeps</code> files. They tell the build which libraries it needs for hardware. Build online first. If a library is missing, open the WPILib icon in the side bar and compare the installed versions with a teammate’s. <Link href={docs + 'software/vscode-overview/3rd-party-libraries.html'}>Dependency Manager</Link></li>
       </ol>
-      <p>To read code in Rambots, open <a href="#team-code">Team Code</a>, choose a season and import the folder. That saves a snapshot here. Edit the Git copy in VS Code and reimport when it changes. <a href="#git">Learn the team Git workflow</a>.</p>
+      <p>To read code in RamCodes, open <a href="#team-code">Team Code</a>, choose a season and import the folder. That saves a snapshot here. Edit the Git copy in VS Code and reimport when it changes. <a href="#git">Learn the team Git workflow</a>.</p>
     </section>
     <section className="prep-extra">
       <h2>Which other apps do I need?</h2>

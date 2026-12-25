@@ -12,7 +12,7 @@ const sources = import.meta.glob<string>([
 ], { eager: true, query: '?raw', import: 'default' })
 
 export const practice: Season = {
-  name: 'RambotsPractice',
+  name: 'RamCodesPractice',
   year: 'example',
   revision: 'practice-2026',
   files: Object.entries(sources).map(([name, text]) => ({

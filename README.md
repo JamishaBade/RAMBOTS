@@ -1,10 +1,10 @@
-# Rambots
+# RamCodes
 
-Rambots is our team’s guide to Java and wiring for FIRST Robotics Competition (FRC). You can start in your browser without a robot or an account.
+Learn to build, program, and understand FRC robots. You can try Java and explore robot wiring in your browser without a robot or an account.
 
 ## Try your first exercise
 
-[Open Rambots](https://jamishabade.github.io/RamBots/) or [run it on your computer](#run-it-on-your-computer).
+[Open RamCodes](https://jamishabade.github.io/RambotCodes/) or [run it on your computer](#run-it-on-your-computer).
 
 1. Choose **Practice → Start building**.
 2. Click **Run checks**. You should see **3 of 4 checks passed**. That’s intentional.
@@ -27,7 +27,7 @@ npm ci
 npm run dev
 ```
 
-Leave the terminal running and [open Rambots locally](http://127.0.0.1:5173/RamBots/). Next time, just run `npm run dev`. If port 5173 is already in use, try the link first.
+Leave the terminal running and [open RamCodes locally](http://127.0.0.1:5173/RamCodes/). Next time, just run `npm run dev`. If port 5173 is already in use, try the link first.
 
 <details>
 <summary>How do I run my Java code outside the browser?</summary>
@@ -56,8 +56,8 @@ Anyone with server access can register. There’s no email password reset. Use a
 
 - Run `npm run check` to check TypeScript. Run `npm test` with JDK 17 or newer to test the lessons, Java exercises, imports and notes.
 - GitHub Actions builds the site on pushes to `main` and publishes only `dist/`. It sets `VITE_STATIC_SITE=true` so the browser skips the notes API on GitHub Pages.
-- Run `npm run build` and then `npm start` to [open the built site](http://127.0.0.1:3000/RamBots/). Team Notes needs the Node server even after the build.
-- To share notes across computers, use one school-approved HTTPS server with persistent storage. Route `/RamBots/` and `/api/` to Node, preserve the original Host header and restrict access to the team.
+- Run `npm run build` and then `npm start` to [open the built site](http://127.0.0.1:3000/RamCodes/). Team Notes needs the Node server even after the build.
+- To share notes across computers, use one school-approved HTTPS server with persistent storage. Route `/RamCodes/` and `/api/` to Node, preserve the original Host header and restrict access to the team.
 - Keep `.rambots/` private. Both local servers use `.rambots/notebook.sqlite` by default. Stop them before copying the entire folder for a backup. Set `RAMBOTS_DATA_DIR` to use another private location outside the web root.
 
 </details>

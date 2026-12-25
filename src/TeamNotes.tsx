@@ -53,7 +53,7 @@ export function TeamNotes({ book, local, open, signIn }: {
   if (deviceOnly) return (
     <section className="collection notebook">
       <h1>{notebookTitle}</h1>
-      <p>Notes on GitHub Pages are saved only in this browser. To share notes, open your team’s Rambots server.</p>
+      <p>Notes on GitHub Pages are saved only in this browser. To share notes, open your team’s RamCodes server.</p>
       {local.length ? <>
         <label className="filter"><Search />
           <input type="search" placeholder="Search notes…" aria-label="Search notes" value={query} onChange={event => setQuery(event.target.value)} />
@@ -73,7 +73,7 @@ export function TeamNotes({ book, local, open, signIn }: {
           <button className="secondary" onClick={signOut} disabled={busy}>Sign out</button></div>
           : <button className="secondary" onClick={signIn}>Sign in</button>}
       </div>
-      <p>Anyone on this Rambots server can read these notes. {username
+      <p>Anyone on this RamCodes server can read these notes. {username
         ? 'You can edit any note and delete your own.' : 'Sign in to add a note or edit anyone’s work.'}</p>
       {username && error && <p role="alert">{error}</p>}
       {offline && <div role="alert" className="sync-warning">

@@ -73,6 +73,7 @@ export function LearningPath({ completed, course }: ProgressProps) {
   return (
     <section className="collection path-view">
       <h1>Learning path</h1>
+      <p>Learn to build, program, and understand FRC robots.</p>
       <CourseLinks course={course} />
       <p>{course.introduction}</p>
       {course === programming && <a className="practice-link" href="#practice">Build a robot in 10 steps →</a>}

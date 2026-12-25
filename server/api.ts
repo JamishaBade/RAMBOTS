@@ -52,7 +52,7 @@ export function createNotesApi(directory = process.env.RAMBOTS_DATA_DIR || resol
     }
     try {
       if ((method !== 'GET' || origin) && origin !== `http://${host}` && origin !== `https://${host}`) {
-        throw new NotebookError(403, 'Open the notebook on the Rambots site.')
+        throw new NotebookError(403, 'Open the notebook on the RamCodes site.')
       }
       const site = request.headers['sec-fetch-site']
       if (site && site !== 'same-origin' && site !== 'none') throw new NotebookError(403, 'Cross-site request denied.')
